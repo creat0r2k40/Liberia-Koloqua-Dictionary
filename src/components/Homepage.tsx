@@ -17,10 +17,12 @@ import {
 } from '../data/koloquaData';
 import {
   FeaturedArticle,
+  KoloquaCategory,
   KoloquaEntry,
   WordGame,
 } from '../types/dictionary';
 import { playPronunciation } from '../utils/audio';
+import { CommunityProofStrip } from './CommunityProofStrip';
 import { Header } from './Header';
 import { SearchBar } from './SearchBar';
 
@@ -37,6 +39,7 @@ interface HomepageProps {
   onOpenGame: (game: WordGame) => void;
   onOpenArticle: (article: FeaturedArticle) => void;
   onOpenContribute: (prefill?: string) => void;
+  onOpenWotdModal: () => void;
 }
 
 const HURDLE_PROMO_GAME: WordGame = {
@@ -60,8 +63,10 @@ export const Homepage: React.FC<HomepageProps> = ({
   onOpenGame,
   onOpenArticle,
   onOpenContribute,
+  onOpenWotdModal,
 }) => {
   const [isSpeakingWotd, setIsSpeakingWotd] = useState(false);
+  const [categoryFilter, setCategoryFilter] = useState<KoloquaCategory | 'all'>('all');
 
   const wotdEntry =
     entries.find((e) => e.slug === 'gbelleh') || entries[0];
@@ -72,14 +77,22 @@ export const Homepage: React.FC<HomepageProps> = ({
     entries.find((e) => e.slug === slug)
   ).filter((e): e is KoloquaEntry => Boolean(e));
 
-  const railEntries = slangOnly
-    ? entries.filter(
-        (e) =>
-          e.category === 'slang' ||
-          e.category === 'expression' ||
-          e.tags.some((t) => t.toLowerCase() === 'slang')
+  const railEntries = entries.filter((e) => {
+    if (
+      slangOnly &&
+      !(
+        e.category === 'slang' ||
+        e.category === 'expression' ||
+        e.tags.some((t) => t.toLowerCase() === 'slang')
       )
-    : entries;
+    ) {
+      return false;
+    }
+    if (categoryFilter !== 'all' && e.category !== categoryFilter) {
+      return false;
+    }
+    return true;
+  });
 
   const heroArticle = FEATURED_ARTICLES[0];
   const listArticles = FEATURED_ARTICLES.slice(1, 4);
@@ -194,6 +207,13 @@ export const Homepage: React.FC<HomepageProps> = ({
         </div>
       </div>
 
+      {/* Social Proof & Community Conversion Strip (modeled on kolohq.lovable.app) */}
+      <CommunityProofStrip
+        entries={entries}
+        activeCategory={categoryFilter}
+        onSelectCategory={setCategoryFilter}
+      />
+
       {/* Main Content Grid: 672px Primary Column + 300px Right Rail */}
       <main className="max-w-[1052px] mx-auto px-6 py-8">
         <div className="flex flex-col lg:flex-row items-start gap-[32px]">
@@ -201,7 +221,10 @@ export const Homepage: React.FC<HomepageProps> = ({
           <div className="w-full lg:w-[672px] shrink-0 space-y-10">
             {/* 1. Word of the Day Card */}
             <section aria-labelledby="wotd-heading">
-              <div className="rounded-[16px] bg-white border border-[#d6e4ff] shadow-dcom-wotd p-6">
+              <div
+                style={{ backgroundColor: '#ffffff' }}
+                className="rounded-[16px] bg-[#ffffff] border border-[#d6e4ff] shadow-dcom-wotd p-6"
+              >
                 <div className="flex items-center justify-between gap-3 mb-3">
                   <span
                     id="wotd-heading"
@@ -261,12 +284,12 @@ export const Homepage: React.FC<HomepageProps> = ({
                   </span>
                 </div>
 
-                <p className="mt-3 text-[16px] text-[rgba(0,0,0,0.88)] leading-[1.5]">
+                <p className="hidden mt-3 text-[16px] text-[rgba(0,0,0,0.88)] leading-[1.5]">
                   {wotdEntry.definition}
                 </p>
 
                 {wotdEntry.example && (
-                  <div className="mt-3 dcom-example-quote text-[15px] text-[rgba(0,0,0,0.72)]">
+                  <div className="hidden mt-3 dcom-example-quote text-[15px] text-[rgba(0,0,0,0.72)]">
                     “{wotdEntry.example}”
                   </div>
                 )}
@@ -274,10 +297,10 @@ export const Homepage: React.FC<HomepageProps> = ({
                 <div className="mt-5 flex justify-center sm:justify-start">
                   <button
                     type="button"
-                    onClick={() => onSelectEntry(wotdEntry.slug)}
+                    onClick={onOpenWotdModal}
                     className="w-[264px] h-[48px] rounded-[12px] bg-[#0057ff] hover:bg-[#0049d7] active:bg-[#003eb8] text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2 transition-colors"
                   >
-                    <span>Explore Word of the Day</span>
+                    <span>Get the Word of the Day</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -547,13 +570,28 @@ export const Homepage: React.FC<HomepageProps> = ({
 
             {/* Live Entry Index */}
             <div className="rounded-[16px] bg-white border border-[rgba(0,0,0,0.12)] p-5">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-[16px] font-bold text-[rgba(0,0,0,0.88)]">
-                  {slangOnly ? 'Slang Index' : 'Entry Index'}
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <h3 className="text-[16px] font-bold text-[rgba(0,0,0,0.88)] capitalize">
+                  {categoryFilter !== 'all'
+                    ? `${categoryFilter}s`
+                    : slangOnly
+                      ? 'Slang Index'
+                      : 'Entry Index'}
                 </h3>
-                <span className="text-[12px] font-semibold text-[rgba(0,0,0,0.48)] tabular-nums">
-                  {railEntries.length} entries
-                </span>
+                <div className="flex items-center gap-2">
+                  {categoryFilter !== 'all' && (
+                    <button
+                      type="button"
+                      onClick={() => setCategoryFilter('all')}
+                      className="text-[12px] font-semibold text-[#0057ff] hover:underline"
+                    >
+                      Clear
+                    </button>
+                  )}
+                  <span className="text-[12px] font-semibold text-[rgba(0,0,0,0.48)] tabular-nums">
+                    {railEntries.length} {railEntries.length === 1 ? 'entry' : 'entries'}
+                  </span>
+                </div>
               </div>
 
               <ul className="divide-y divide-[rgba(0,0,0,0.06)] max-h-[460px] overflow-y-auto">

@@ -268,6 +268,50 @@ export const KOLOQUA_ENTRIES: KoloquaEntry[] = [
     contributor: 'Melvin Wanho Dennis',
     status: 'approved',
   },
+  {
+    id: 'sample-011',
+    slug: 'softly-softly-catch-monkey',
+    word: 'Softly, softly catch monkey',
+    category: 'proverb',
+    part_of_speech: 'expression',
+    pronunciation: 'sahf-lee sahf-lee kach mahn-kee',
+    alternative_spellings: ['Soffly soffly catch monkey'],
+    definition:
+      'Patience, steady effort, and calm strategy succeed where rushing or force would fail.',
+    example: 'No rush the business—softly, softly catch monkey.',
+    example_translation:
+      'Do not rush the project; patience and steady care will get it done right.',
+    region: 'Nationwide',
+    cultural_notes:
+      'A cherished Liberian proverb shared by elders and parents to teach patience and wisdom.',
+    related_words: ['la-ay', 'satoka'],
+    audio: null,
+    tags: ['proverb', 'wisdom'],
+    contributor: 'Elder Martha Flomo',
+    status: 'approved',
+  },
+  {
+    id: 'sample-012',
+    slug: 'empty-bag-cannot-stand-up',
+    word: 'Empty bag cannot stand up',
+    category: 'proverb',
+    part_of_speech: 'expression',
+    pronunciation: 'em-tee bag kah-naht stahn up',
+    alternative_spellings: ['Empty bag na standing'],
+    definition:
+      'Someone who has not eaten—or lacks basic preparation and resources—cannot perform at full strength.',
+    example: 'Give the workers food first; empty bag cannot stand up.',
+    example_translation:
+      'Feed the workers before they begin; nobody can work hard on an empty stomach.',
+    region: 'Nimba',
+    cultural_notes:
+      'Commonly spoken across Liberian homes and workplaces to emphasize hospitality, nourishment, and preparation.',
+    related_words: ['item-13'],
+    audio: null,
+    tags: ['proverb', 'hospitality'],
+    contributor: 'Josephine Tokpah',
+    status: 'approved',
+  },
 ];
 
 export const POPULAR_SEARCHES: string[] = [

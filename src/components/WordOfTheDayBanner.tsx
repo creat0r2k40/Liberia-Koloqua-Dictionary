@@ -6,6 +6,7 @@ interface WordOfTheDayBannerProps {
   entry: KoloquaEntry;
   isEntryPage: boolean;
   onSelectEntry: (slug: string) => void;
+  onOpenWotdModal: () => void;
 }
 
 function buildSunburstPoints(
@@ -31,6 +32,7 @@ export const WordOfTheDayBanner: React.FC<WordOfTheDayBannerProps> = ({
   entry,
   isEntryPage,
   onSelectEntry,
+  onOpenWotdModal,
 }) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
 
@@ -116,7 +118,7 @@ export const WordOfTheDayBanner: React.FC<WordOfTheDayBannerProps> = ({
           <div className="shrink-0">
             <button
               type="button"
-              onClick={() => onSelectEntry(entry.slug)}
+              onClick={onOpenWotdModal}
               className="w-full sm:w-auto h-[48px] px-7 rounded-[10px] bg-white hover:bg-[#f7f9fc] active:bg-[#eef2f6] text-[15px] font-semibold text-[#111111] shadow-[0_1px_4px_rgba(0,0,0,0.08)] whitespace-nowrap transition-colors"
             >
               Get the Word of the Day

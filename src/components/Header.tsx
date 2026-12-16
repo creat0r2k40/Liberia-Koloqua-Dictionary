@@ -36,14 +36,8 @@ export const Header: React.FC<HeaderProps> = ({
     return (
       <header className="w-full h-[64px] px-6 flex items-center justify-between text-white">
         <div className="flex items-center gap-4">
-          <button
-            type="button"
-            onClick={onOpenDrawer}
-            aria-label="Open navigation menu"
-            className="w-[24px] h-[64px] flex md:hidden items-center justify-center text-white hover:opacity-85 transition-opacity shrink-0"
-          >
-            <Menu className="w-6 h-6" />
-          </button>
+          {/* Mobile left spacer to keep mobile logo centered */}
+          <div className="w-[24px] md:hidden shrink-0" aria-hidden="true" />
 
           <a
             href="/"
@@ -75,8 +69,15 @@ export const Header: React.FC<HeaderProps> = ({
           <span>Koloqua.com</span>
         </a>
 
-        {/* Mobile right spacer to keep mobile logo centered */}
-        <div className="w-[24px] md:hidden shrink-0" aria-hidden="true" />
+        {/* Mobile top-right hamburger menu */}
+        <button
+          type="button"
+          onClick={onOpenDrawer}
+          aria-label="Open navigation menu"
+          className="w-[24px] h-[64px] flex md:hidden items-center justify-center text-white hover:opacity-85 transition-opacity shrink-0"
+        >
+          <Menu className="w-6 h-6" />
+        </button>
 
         {/* Desktop Header Navigation Links: Featured, Games, About */}
         <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6 shrink-0">
@@ -124,14 +125,6 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-50 w-full h-[64px] bg-[#0057ff] px-4 md:px-6 flex items-center justify-between gap-3 md:gap-6 text-white">
       <div className="flex items-center gap-3 md:gap-4 flex-1 min-w-0">
-        <button
-          type="button"
-          onClick={onOpenDrawer}
-          aria-label="Open navigation menu"
-          className="w-[24px] h-[24px] flex lg:hidden items-center justify-center text-white hover:opacity-85 transition-opacity shrink-0"
-        >
-          <Menu className="w-6 h-6" />
-        </button>
 
         <a
           href="/"
@@ -207,6 +200,16 @@ export const Header: React.FC<HeaderProps> = ({
           Contribute
         </button>
       </nav>
+
+      {/* Mobile top-right hamburger menu */}
+      <button
+        type="button"
+        onClick={onOpenDrawer}
+        aria-label="Open navigation menu"
+        className="w-[24px] h-[24px] flex lg:hidden items-center justify-center text-white hover:opacity-85 transition-opacity shrink-0"
+      >
+        <Menu className="w-6 h-6" />
+      </button>
     </header>
   );
 };

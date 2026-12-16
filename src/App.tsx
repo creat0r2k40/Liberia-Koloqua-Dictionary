@@ -18,6 +18,7 @@ import { NavDrawer } from './components/NavDrawer';
 import { WordEntryPage } from './components/WordEntryPage';
 import { WordGameModal } from './components/WordGameModal';
 import { WordOfTheDayBanner } from './components/WordOfTheDayBanner';
+import { WordOfTheDayModal } from './components/WordOfTheDayModal';
 import { FEATURED_ARTICLES, KOLOQUA_ENTRIES } from './data/koloquaData';
 import { FeaturedArticle, KoloquaEntry, WordGame } from './types/dictionary';
 
@@ -77,6 +78,7 @@ export default function App() {
   const [activeArticle, setActiveArticle] = useState<FeaturedArticle | null>(null);
   const [contributeOpen, setContributeOpen] = useState(false);
   const [contributePrefill, setContributePrefill] = useState('');
+  const [wotdModalOpen, setWotdModalOpen] = useState(false);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -180,6 +182,8 @@ export default function App() {
       ? FEATURED_ARTICLES.find((a) => a.id === route.id) || FEATURED_ARTICLES[0]
       : null;
 
+  const wotdEntry = entries.find((e) => e.slug === 'gbelleh') || entries[0];
+
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <div className="flex-1">
@@ -197,6 +201,7 @@ export default function App() {
             onOpenGame={setActiveGame}
             onOpenArticle={setActiveArticle}
             onOpenContribute={handleOpenContribute}
+            onOpenWotdModal={() => setWotdModalOpen(true)}
           />
         )}
 
@@ -322,9 +327,10 @@ export default function App() {
       </div>
 
       <WordOfTheDayBanner
-        entry={entries.find((e) => e.slug === 'gbelleh') || entries[0]}
+        entry={wotdEntry}
         isEntryPage={route.type !== 'home'}
         onSelectEntry={navigateToEntry}
+        onOpenWotdModal={() => setWotdModalOpen(true)}
       />
 
       <Footer
@@ -376,6 +382,13 @@ export default function App() {
           setContributePrefill('');
         }}
         onAddEntry={handleAddEntry}
+      />
+
+      <WordOfTheDayModal
+        isOpen={wotdModalOpen}
+        entry={wotdEntry}
+        onClose={() => setWotdModalOpen(false)}
+        onSelectEntry={navigateToEntry}
       />
     </div>
   );

@@ -62,7 +62,7 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
     : entries;
 
   return (
-    <div className="fixed inset-0 z-[100] flex">
+    <div className="fixed inset-0 z-[100] flex justify-end">
       <div
         className="fixed inset-0 bg-black/40 transition-opacity"
         onClick={onClose}
