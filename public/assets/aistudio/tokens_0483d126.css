@@ -1,0 +1,72 @@
+/* Exact CSS Design Tokens extracted from Dictionary.com */
+:root {
+  /* Fonts */
+  --font-sans: 'Figtree', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Brand & Header */
+  --wrapper-site-hdr-bg: linear-gradient(85.8deg, #002670 0%, #0049d7 100%);
+  --wrapper-site-hdr-height: 64px;
+  --wrapper-site-hdr-main-ftr-padding-x: 24px;
+  --wrapper-site-main-margin-top: 24px;
+
+  /* Primary Accent / CTA */
+  --common-cta-bg-color: #0057ff;
+  --common-cta-bg-color-hover: #0049d7;
+  --common-cta-bg-color-active: #003eb8;
+  --common-cta-bg-color-disabled: #7aa7ff;
+  --common-cta-txt-color: #ffffff;
+  --common-lk-color: #0057ff;
+
+  /* Surfaces & Chips */
+  --page-bg: #ffffff;
+  --common-lk-chip-bg-color: #ebf2ff;
+  --common-lk-chip-bg-color-hover: #d6e4ff;
+  --common-lk-chip-bg-color-active: #b8d0ff;
+  --common-lk-chip-lk-color: #0057ff;
+  --common-lk-chip-lk-color-hover: #003eb8;
+  --game-promo-background-color: #ebf2ff;
+  --browse-entry-2nd-nav-lk-bg-hover: #f1f4f9;
+
+  /* Hero Popular Search Pills */
+  --popular-pill-bg: rgba(255, 255, 255, 0.12);
+  --popular-pill-bg-hover: rgba(255, 255, 255, 0.24);
+
+  /* Text Hierarchy */
+  --text-primary: rgba(0, 0, 0, 0.88);
+  --gray-text: rgba(0, 0, 0, 0.64);
+  --text-ordinal: rgba(0, 0, 0, 0.48);
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(0, 0, 0, 0.12);
+  --border-quote: #ececec;
+  --border-card-blue: #d6e4ff;
+  --border-card-blue-hover: #7aa7ff;
+
+  /* Badges */
+  --wotd-current-badge-bg-color: #f1f9f1;
+  --wotd-current-badge-txt-color: #4db251;
+
+  /* Shadows */
+  --shadow-card: 0 4px 16px rgba(0, 73, 215, 0.16);
+  --shadow-wotd: 0 4px 16px rgba(82, 141, 255, 0.16);
+
+  /* Search */
+  --search-height: 40px;
+  --search-border-radius: 20px;
+  --search-font-size: 16px;
+  --search-input-padding: 0 16px 0 40px;
+
+  /* Layout Columns */
+  --homepage-col-width: 672px;
+  --entry-container-max-width: 1232px;
+  --entry-primary-width: 900px;
+  --secondary-basis: 300px;
+  --box-content-gap: 32px;
+  --box-posb-margin-padding-bottom: 32px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --box-posb-margin-padding-bottom: 24px;
+  }
+}

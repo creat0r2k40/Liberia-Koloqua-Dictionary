@@ -1,0 +1,148 @@
+import React from 'react';
+import { POPULAR_SEARCHES } from '../data/koloquaData';
+import { KoloquaEntry } from '../types/dictionary';
+
+interface FooterProps {
+  entries: KoloquaEntry[];
+  onGoHome: () => void;
+  onSelectEntry: (slug: string) => void;
+  onNavigateSection: (sectionId: string) => void;
+  onOpenContribute: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({
+  entries,
+  onGoHome,
+  onSelectEntry,
+  onNavigateSection,
+  onOpenContribute,
+}) => {
+  const popularEntries = POPULAR_SEARCHES.map((slug) =>
+    entries.find((e) => e.slug === slug)
+  ).filter((e): e is KoloquaEntry => Boolean(e));
+
+  return (
+    <footer className="mt-12 border-t border-[rgba(0,0,0,0.12)] bg-white">
+      <div className="max-w-[1232px] mx-auto px-6 py-10">
+        <div className="flex flex-col items-center text-center mb-8">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onGoHome();
+            }}
+            className="inline-flex items-center gap-2 h-[24px] text-[#0057ff] font-bold text-[20px] tracking-tight"
+          >
+            <span className="w-6 h-6 rounded-[6px] bg-[#0057ff] text-white text-[14px] flex items-center justify-center leading-none">
+              K
+            </span>
+            <span>Koloqua.com</span>
+          </a>
+          <p className="text-[14px] text-[rgba(0,0,0,0.64)] mt-2 max-w-[440px]">
+            Documenting Liberia’s everyday Koloqua language—words, slang, regional expressions, and community stories.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-[820px] mx-auto text-center sm:text-left border-t border-[rgba(0,0,0,0.08)] pt-8">
+          <div>
+            <h4 className="text-[13px] font-bold text-[rgba(0,0,0,0.88)] mb-3">
+              Explore
+            </h4>
+            <ul className="space-y-2 text-[14px] text-[rgba(0,0,0,0.64)]">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onSelectEntry('gbelleh')}
+                  className="hover:text-[#0057ff] transition-colors"
+                >
+                  Word of the Day
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onSelectEntry('item-13')}
+                  className="hover:text-[#0057ff] transition-colors"
+                >
+                  Word of the Year
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('daily-games')}
+                  className="hover:text-[#0057ff] transition-colors"
+                >
+                  Daily Word Games
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('featured-articles')}
+                  className="hover:text-[#0057ff] transition-colors"
+                >
+                  Featured Articles
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-[13px] font-bold text-[rgba(0,0,0,0.88)] mb-3">
+              Popular Entries
+            </h4>
+            <ul className="space-y-2 text-[14px] text-[rgba(0,0,0,0.64)]">
+              {popularEntries.slice(0, 4).map((entry) => (
+                <li key={entry.id}>
+                  <button
+                    type="button"
+                    onClick={() => onSelectEntry(entry.slug)}
+                    className="hover:text-[#0057ff] transition-colors"
+                  >
+                    {entry.word}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-[13px] font-bold text-[rgba(0,0,0,0.88)] mb-3">
+              Community
+            </h4>
+            <ul className="space-y-2 text-[14px] text-[rgba(0,0,0,0.64)]">
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenContribute}
+                  className="font-semibold text-[#0057ff] hover:underline"
+                >
+                  + Contribute a Word
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('trending-cultural')}
+                  className="hover:text-[#0057ff] transition-colors"
+                >
+                  Cultural Guide
+                </button>
+              </li>
+              <li>
+                <span className="text-[rgba(0,0,0,0.48)]">
+                  {entries.length} live dictionary entries
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-[rgba(0,0,0,0.08)] text-center text-[12px] text-[rgba(0,0,0,0.48)]">
+          © {new Date().getFullYear()} Koloqua Dictionary. Built for Liberia’s real-world language.
+        </div>
+      </div>
+    </footer>
+  );
+};

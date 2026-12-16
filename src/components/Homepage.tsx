@@ -1,0 +1,578 @@
+import React, { useState } from 'react';
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  ChevronRight,
+  Flame,
+  Gamepad2,
+  Plus,
+  Volume2,
+} from 'lucide-react';
+import {
+  DAILY_WORD_GAMES,
+  FEATURED_ARTICLES,
+  POPULAR_SEARCHES,
+  TRENDING_CULTURAL,
+} from '../data/koloquaData';
+import {
+  FeaturedArticle,
+  KoloquaEntry,
+  WordGame,
+} from '../types/dictionary';
+import { playPronunciation } from '../utils/audio';
+import { Header } from './Header';
+import { SearchBar } from './SearchBar';
+
+interface HomepageProps {
+  entries: KoloquaEntry[];
+  slangOnly: boolean;
+  onToggleSlang: () => void;
+  onOpenDrawer: () => void;
+  onGoHome: () => void;
+  onSelectEntry: (slug: string) => void;
+  onNavigateSection: (sectionId: string) => void;
+  onOpenGame: (game: WordGame) => void;
+  onOpenArticle: (article: FeaturedArticle) => void;
+  onOpenContribute: (prefill?: string) => void;
+}
+
+const HURDLE_PROMO_GAME: WordGame = {
+  id: 'hurdle',
+  title: 'Koloqua Hurdle',
+  subtitle: 'Guess the hidden Koloqua word in 5 tries',
+  badge: "Today's Featured Game",
+  accentColor: '#0057ff',
+};
+
+export const Homepage: React.FC<HomepageProps> = ({
+  entries,
+  slangOnly,
+  onToggleSlang,
+  onOpenDrawer,
+  onGoHome,
+  onSelectEntry,
+  onNavigateSection,
+  onOpenGame,
+  onOpenArticle,
+  onOpenContribute,
+}) => {
+  const [isSpeakingWotd, setIsSpeakingWotd] = useState(false);
+
+  const wotdEntry =
+    entries.find((e) => e.slug === 'gbelleh') || entries[0];
+  const wotyEntry =
+    entries.find((e) => e.slug === 'item-13') || entries[0];
+
+  const popularEntries = POPULAR_SEARCHES.map((slug) =>
+    entries.find((e) => e.slug === slug)
+  ).filter((e): e is KoloquaEntry => Boolean(e));
+
+  const railEntries = slangOnly
+    ? entries.filter(
+        (e) =>
+          e.category === 'slang' ||
+          e.category === 'expression' ||
+          e.tags.some((t) => t.toLowerCase() === 'slang')
+      )
+    : entries;
+
+  const heroArticle = FEATURED_ARTICLES[0];
+  const listArticles = FEATURED_ARTICLES.slice(1);
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Hero Banner with Header */}
+      <div className="relative text-white pb-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 overflow-hidden"
+        >
+          <img
+            src="/assets/aistudio/Untitled_36060eee.png"
+            alt=""
+            referrerPolicy="no-referrer"
+            className="w-full h-[199%] max-w-none object-fill object-top"
+          />
+          <div className="absolute inset-0 bg-black/40" />
+        </div>
+
+        <div className="relative z-10">
+          <Header
+            variant="home"
+            entries={entries}
+            slangOnly={slangOnly}
+            onToggleSlang={onToggleSlang}
+            onOpenDrawer={onOpenDrawer}
+            onGoHome={onGoHome}
+            onSelectEntry={onSelectEntry}
+            onNavigateSection={onNavigateSection}
+            onOpenContribute={onOpenContribute}
+          />
+
+          <div className="max-w-[1052px] mx-auto px-6 pt-4 md:pt-8 flex flex-col items-center text-center">
+            <div className="w-full max-w-[672px] mx-auto flex flex-col items-center">
+              <h1 className="text-[28px] md:text-[36px] font-bold leading-[1.2] tracking-tight text-white text-balance mb-5">
+                The Koloqua Dictionary for Liberia’s Real World
+              </h1>
+
+            {slangOnly && (
+              <div className="mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[13px] font-semibold">
+                <Flame className="w-3.5 h-3.5" />
+                <span>Slang Mode Active — showing slang & expressions</span>
+                <button
+                  type="button"
+                  onClick={onToggleSlang}
+                  className="underline ml-1 hover:opacity-80"
+                >
+                  Show all
+                </button>
+              </div>
+            )}
+
+            <SearchBar
+              variant="hero"
+              entries={entries}
+              slangOnly={slangOnly}
+              onSelectEntry={onSelectEntry}
+              onContributePrefill={onOpenContribute}
+            />
+
+            {/* Popular Searches Pills (40px height, 12px gap) */}
+            <div className="mt-5 w-full">
+              <div className="text-[12px] font-semibold text-white/80 mb-2.5 text-center">
+                Popular Searches
+              </div>
+              <div className="flex flex-wrap justify-center gap-[12px]">
+                {popularEntries.map((item) => (
+                  <a
+                    key={item.slug}
+                    href={`/word/${item.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectEntry(item.slug);
+                    }}
+                    className="popular-pill h-[40px] px-4 rounded-full inline-flex items-center justify-center text-[14px] font-semibold text-white whitespace-nowrap shrink-0"
+                  >
+                    {item.word}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Word of the Year Announcement Pill */}
+            <div className="mt-5 flex justify-center">
+              <a
+                href={`/word/${wotyEntry.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelectEntry(wotyEntry.slug);
+                }}
+                className="popular-pill h-[40px] px-5 rounded-full inline-flex items-center gap-2 text-[14px] font-semibold text-white border border-white/20 whitespace-nowrap"
+              >
+                <Award className="w-4 h-4 text-[#ffd166] shrink-0" />
+                <span>Word of the Year: {wotyEntry.word}</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      {/* Main Content Grid: 672px Primary Column + 300px Right Rail */}
+      <main className="max-w-[1052px] mx-auto px-6 py-8">
+        <div className="flex flex-col lg:flex-row items-start gap-[32px]">
+          {/* Primary Column (672px on desktop) */}
+          <div className="w-full lg:w-[672px] shrink-0 space-y-10">
+            {/* 1. Word of the Day Card */}
+            <section aria-labelledby="wotd-heading">
+              <div className="rounded-[16px] bg-white border border-[#d6e4ff] shadow-dcom-wotd p-6">
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <span
+                    id="wotd-heading"
+                    className="inline-flex items-center px-3 py-1 rounded-full bg-[#f1f9f1] text-[#4db251] text-[12px] font-bold"
+                  >
+                    Word of the Day
+                  </span>
+                  {wotdEntry.region && (
+                    <span className="text-[13px] font-semibold text-[rgba(0,0,0,0.48)]">
+                      {wotdEntry.region}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-3 flex-wrap">
+                  <a
+                    href={`/word/${wotdEntry.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectEntry(wotdEntry.slug);
+                    }}
+                    className="text-[28px] md:text-[32px] font-bold text-[#0057ff] hover:text-[#0049d7] leading-tight"
+                  >
+                    {wotdEntry.word}
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      playPronunciation(
+                        wotdEntry,
+                        () => setIsSpeakingWotd(true),
+                        () => setIsSpeakingWotd(false)
+                      )
+                    }
+                    aria-label={`Pronounce ${wotdEntry.word}`}
+                    className={`w-[24px] h-[24px] rounded-full flex items-center justify-center transition-colors ${
+                      isSpeakingWotd
+                        ? 'text-[#003eb8] bg-[#ebf2ff]'
+                        : 'text-[#0057ff] hover:text-[#0049d7] hover:bg-[#ebf2ff]'
+                    }`}
+                  >
+                    <Volume2 className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <div className="mt-1 flex items-center flex-wrap gap-x-2 gap-y-1 text-[15px]">
+                  <span className="text-[rgba(0,0,0,0.88)] font-semibold">
+                    {wotdEntry.pronunciation}
+                  </span>
+                  {wotdEntry.ipa && (
+                    <span className="text-[rgba(0,0,0,0.64)]">{wotdEntry.ipa}</span>
+                  )}
+                  <span className="text-[rgba(0,0,0,0.48)]">·</span>
+                  <span className="italic text-[rgba(0,0,0,0.64)]">
+                    {wotdEntry.part_of_speech}
+                  </span>
+                </div>
+
+                <p className="mt-3 text-[16px] text-[rgba(0,0,0,0.88)] leading-[1.5]">
+                  {wotdEntry.definition}
+                </p>
+
+                {wotdEntry.example && (
+                  <div className="mt-3 dcom-example-quote text-[15px] text-[rgba(0,0,0,0.72)]">
+                    “{wotdEntry.example}”
+                  </div>
+                )}
+
+                <div className="mt-5 flex justify-center sm:justify-start">
+                  <button
+                    type="button"
+                    onClick={() => onSelectEntry(wotdEntry.slug)}
+                    className="w-[264px] h-[48px] rounded-[12px] bg-[#0057ff] hover:bg-[#0049d7] active:bg-[#003eb8] text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <span>Explore Word of the Day</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            {/* 2. Daily Word Games (3-col desktop / 2-col mobile, 16px gap) */}
+            <section id="daily-games" aria-labelledby="games-heading">
+              <div className="flex items-center justify-between mb-4">
+                <h2
+                  id="games-heading"
+                  className="text-[24px] font-bold leading-[1.75rem] text-[rgba(0,0,0,0.88)]"
+                >
+                  Daily Word Games
+                </h2>
+                <span className="text-[13px] font-semibold text-[rgba(0,0,0,0.48)]">
+                  Tap to play
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-[16px]">
+                {DAILY_WORD_GAMES.map((game) => (
+                  <button
+                    key={game.id}
+                    type="button"
+                    onClick={() => onOpenGame(game)}
+                    className="group rounded-[16px] bg-white border border-[#d6e4ff] hover:border-[#7aa7ff] hover:shadow-dcom-card p-4 text-left flex flex-col justify-between min-h-[123px] md:min-h-[155px] transition-all"
+                  >
+                    <div className="flex items-center justify-between gap-2 w-full">
+                      <span
+                        className="w-9 h-9 rounded-[10px] flex items-center justify-center text-white shrink-0"
+                        style={{ backgroundColor: game.accentColor }}
+                      >
+                        <Gamepad2 className="w-5 h-5" />
+                      </span>
+                      <span className="text-[12px] font-semibold text-[rgba(0,0,0,0.48)]">
+                        {game.badge}
+                      </span>
+                    </div>
+
+                    <div className="mt-4">
+                      <div className="text-[17px] font-bold text-[rgba(0,0,0,0.88)] group-hover:text-[#0057ff] transition-colors">
+                        {game.title}
+                      </div>
+                      <p className="text-[13px] text-[rgba(0,0,0,0.64)] mt-0.5 line-clamp-2">
+                        {game.subtitle}
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {/* 3. Featured Articles (1 Hero + 3 Horizontal Cards, 16px gap) */}
+            <section id="featured-articles" aria-labelledby="articles-heading">
+              <h2
+                id="articles-heading"
+                className="text-[24px] font-bold leading-[1.75rem] text-[rgba(0,0,0,0.88)] mb-4"
+              >
+                Featured Articles
+              </h2>
+
+              <div className="space-y-[16px]">
+                {/* Hero Article Card */}
+                <button
+                  type="button"
+                  onClick={() => onOpenArticle(heroArticle)}
+                  className="group w-full rounded-[16px] overflow-hidden bg-white border border-[rgba(0,0,0,0.12)] hover:border-[#7aa7ff] hover:shadow-dcom-card text-left transition-all"
+                >
+                  <div
+                    className="h-[180px] sm:h-[200px] w-full p-6 flex flex-col justify-between text-white relative overflow-hidden"
+                    style={{
+                      background: `linear-gradient(110deg, #002670 0%, ${heroArticle.accentColor} 100%)`,
+                    }}
+                  >
+                    {/* Crisp geometric motif */}
+                    <svg
+                      aria-hidden="true"
+                      className="absolute right-4 bottom-2 w-40 h-40 opacity-15 pointer-events-none"
+                      viewBox="0 0 120 120"
+                      fill="none"
+                    >
+                      <circle cx="60" cy="60" r="52" stroke="white" strokeWidth="6" />
+                      <circle cx="60" cy="60" r="30" stroke="white" strokeWidth="4" />
+                      <path d="M60 8V112M8 60H112" stroke="white" strokeWidth="3" />
+                    </svg>
+                    <div className="text-[12px] font-semibold uppercase tracking-wide text-white/90">
+                      {heroArticle.categoryLabel} · {heroArticle.readTime}
+                    </div>
+                    <div className="max-w-[520px] relative z-10">
+                      <div className="text-[13px] font-semibold text-[#ffd166] mb-1">
+                        Liberian Cultural Feature
+                      </div>
+                      <h3 className="text-[22px] sm:text-[24px] font-bold leading-snug text-balance">
+                        {heroArticle.title}
+                      </h3>
+                    </div>
+                  </div>
+                  <div className="p-5 flex items-center justify-between gap-4">
+                    <p className="text-[15px] text-[rgba(0,0,0,0.64)] line-clamp-2">
+                      {heroArticle.excerpt}
+                    </p>
+                    <ChevronRight className="w-5 h-5 text-[#0057ff] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                </button>
+
+                {/* 3 Stacked Horizontal Article Cards */}
+                {listArticles.map((article) => (
+                  <button
+                    key={article.id}
+                    type="button"
+                    onClick={() => onOpenArticle(article)}
+                    className="group w-full rounded-[16px] bg-white border border-[rgba(0,0,0,0.12)] hover:border-[#7aa7ff] hover:shadow-dcom-card p-4 sm:min-h-[148px] flex flex-col sm:flex-row items-stretch gap-4 text-left transition-all"
+                  >
+                    <div
+                      className="w-full sm:w-[160px] h-[96px] sm:h-auto rounded-[12px] p-3.5 flex flex-col justify-between text-white shrink-0"
+                      style={{ backgroundColor: article.accentColor }}
+                    >
+                      <BookOpen className="w-5 h-5 opacity-90" />
+                      <span className="text-[12px] font-bold leading-tight">
+                        {article.categoryLabel}
+                      </span>
+                    </div>
+
+                    <div className="flex-1 flex flex-col justify-between py-0.5">
+                      <div>
+                        <div className="text-[12px] font-semibold text-[rgba(0,0,0,0.48)] mb-1">
+                          {article.readTime}
+                        </div>
+                        <h3 className="text-[18px] font-bold text-[rgba(0,0,0,0.88)] group-hover:text-[#0057ff] leading-snug transition-colors">
+                          {article.title}
+                        </h3>
+                        <p className="text-[14px] text-[rgba(0,0,0,0.64)] mt-1.5 line-clamp-2">
+                          {article.excerpt}
+                        </p>
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {/* 4. Trending Words (Dictionary.com 4-card horizontal layout) */}
+            <section id="trending-cultural" aria-labelledby="trending-heading">
+              <h2
+                id="trending-heading"
+                className="text-[24px] font-bold leading-[1.75rem] text-[rgba(0,0,0,0.88)] mb-4"
+              >
+                Trending Words
+              </h2>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-[12px]">
+                {TRENDING_CULTURAL.map((item) => (
+                  <a
+                    key={item.slug}
+                    href={`/word/${item.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectEntry(item.slug);
+                    }}
+                    className="group rounded-[16px] bg-[#ebf2ff] hover:bg-[#d6e4ff] p-[16px] flex flex-col justify-start transition-colors"
+                  >
+                    <div className="text-[16px] font-bold leading-[1.3] text-[#0057ff] group-hover:text-[#0049d7] transition-colors">
+                      <span>{item.word}</span>
+                      {item.emojis && (
+                        <span className="ml-1.5 inline-block whitespace-nowrap" aria-hidden="true">
+                          {item.emojis}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2 text-[13px] leading-[1.45] text-[rgba(0,0,0,0.78)]">
+                      {item.shortMeaning}
+                    </p>
+                  </a>
+                ))}
+              </div>
+            </section>
+
+            {/* 5. Today's Featured Game (Hurdle Promo: #ebf2ff, 16px radius, 24px padding, 64x64 circular icon) */}
+            <section aria-labelledby="hurdle-promo-heading">
+              <div className="rounded-[16px] bg-[#ebf2ff] p-[24px] flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                <div className="w-[64px] h-[64px] rounded-full bg-[#0057ff] text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <span className="text-[26px] font-bold tracking-tight">H</span>
+                </div>
+
+                <div className="flex-1 text-center sm:text-left">
+                  <div className="text-[12px] font-bold text-[#0057ff] uppercase tracking-wide mb-1">
+                    Today’s Featured Game
+                  </div>
+                  <h2
+                    id="hurdle-promo-heading"
+                    className="text-[22px] font-bold text-[rgba(0,0,0,0.88)]"
+                  >
+                    Play Koloqua Hurdle
+                  </h2>
+                  <p className="text-[15px] text-[rgba(0,0,0,0.64)] mt-1.5 max-w-[440px]">
+                    Put your Liberian vocabulary to the test—solve today’s Koloqua word puzzle in five guesses using cultural clues.
+                  </p>
+                  <div className="mt-4 flex justify-center sm:justify-start">
+                    <button
+                      type="button"
+                      onClick={() => onOpenGame(HURDLE_PROMO_GAME)}
+                      className="h-[40px] px-6 rounded-[20px] bg-[#0057ff] hover:bg-[#0049d7] active:bg-[#003eb8] text-white font-semibold text-[14px] inline-flex items-center justify-center transition-colors"
+                    >
+                      Play Now
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Mobile Community & Full Index Callout */}
+            <section className="lg:hidden rounded-[16px] border border-[#d6e4ff] p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-[18px] font-bold text-[rgba(0,0,0,0.88)]">
+                  Community Dictionary ({entries.length})
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => onOpenContribute()}
+                  className="h-[38px] px-4 rounded-[10px] bg-[#0057ff] text-white font-semibold text-[13px] inline-flex items-center gap-1.5"
+                >
+                  <Plus className="w-4 h-4" />
+                  Contribute
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {railEntries.map((entry) => (
+                  <a
+                    key={entry.id}
+                    href={`/word/${entry.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectEntry(entry.slug);
+                    }}
+                    className="px-3 py-1.5 rounded-[8px] bg-[#f1f4f9] hover:bg-[#ebf2ff] text-[13px] font-semibold text-[rgba(0,0,0,0.88)] hover:text-[#0057ff]"
+                  >
+                    {entry.word}
+                  </a>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          {/* Right Rail (300px on Desktop >= 1024px) */}
+          <aside
+            aria-label="Community contributions and entry index"
+            className="hidden lg:block w-[300px] shrink-0 space-y-6"
+          >
+            {/* Community Contribution Card */}
+            <div className="rounded-[16px] bg-white border border-[#d6e4ff] p-5 shadow-dcom-wotd">
+              <h3 className="text-[18px] font-bold text-[rgba(0,0,0,0.88)]">
+                Grow the Koloqua Dictionary
+              </h3>
+              <p className="text-[14px] text-[rgba(0,0,0,0.64)] mt-1.5 leading-relaxed">
+                Know a Liberian phrase, street slang, or county proverb that should be documented? Add it now.
+              </p>
+              <button
+                type="button"
+                onClick={() => onOpenContribute()}
+                className="mt-4 w-full h-[44px] rounded-[12px] bg-[#0057ff] hover:bg-[#0049d7] active:bg-[#003eb8] text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                <Plus className="w-4 h-4" />
+                Contribute a Word
+              </button>
+            </div>
+
+            {/* Live Entry Index */}
+            <div className="rounded-[16px] bg-white border border-[rgba(0,0,0,0.12)] p-5">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-[16px] font-bold text-[rgba(0,0,0,0.88)]">
+                  {slangOnly ? 'Slang Index' : 'Entry Index'}
+                </h3>
+                <span className="text-[12px] font-semibold text-[rgba(0,0,0,0.48)] tabular-nums">
+                  {railEntries.length} entries
+                </span>
+              </div>
+
+              <ul className="divide-y divide-[rgba(0,0,0,0.06)] max-h-[460px] overflow-y-auto">
+                {railEntries.map((entry) => (
+                  <li key={entry.id}>
+                    <a
+                      href={`/word/${entry.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectEntry(entry.slug);
+                      }}
+                      className="py-2.5 flex items-center justify-between gap-2 group"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-[14px] font-semibold text-[rgba(0,0,0,0.88)] group-hover:text-[#0057ff] truncate">
+                          {entry.word}
+                        </div>
+                        <div className="text-[12px] text-[rgba(0,0,0,0.48)] truncate">
+                          {entry.part_of_speech}
+                          {entry.region ? ` · ${entry.region}` : ''}
+                        </div>
+                      </div>
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#ebf2ff] text-[#0057ff] shrink-0">
+                        {entry.status === 'community' ? 'New' : entry.category}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  );
+};

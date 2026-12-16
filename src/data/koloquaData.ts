@@ -1,0 +1,397 @@
+import {
+  FeaturedArticle,
+  KoloquaCategory,
+  KoloquaEntry,
+  TrendingItem,
+  WordGame,
+} from '../types/dictionary';
+
+export const KOLOQUA_CATEGORIES: KoloquaCategory[] = [
+  'word',
+  'phrase',
+  'expression',
+  'slang',
+  'proverb',
+  'idiom',
+];
+
+export const LIBERIAN_COUNTIES: string[] = [
+  'Nationwide',
+  'Montserrado',
+  'Bong county',
+  'Maryland',
+  'Nimba',
+  'Grand Bassa',
+  'Margibi',
+  'Lofa',
+  'Grand Gedeh',
+  'Sinoe',
+  'Grand Cape Mount',
+  'Bomi',
+  'Gbarpolu',
+  'River Cess',
+  'River Gee',
+  'Grand Kru',
+];
+
+export const PARTS_OF_SPEECH: string[] = [
+  'noun',
+  'verb',
+  'adjective',
+  'adverb',
+  'phrase',
+  'expression',
+  'interjection',
+];
+
+export const KOLOQUA_ENTRIES: KoloquaEntry[] = [
+  {
+    id: 'sample-001',
+    slug: 'gbelleh',
+    word: 'Gbelleh',
+    category: 'word',
+    part_of_speech: 'noun',
+    pronunciation: 'gbeh-leh',
+    ipa: '/ɡbɛ.lɛ/',
+    alternative_spellings: ['gbeleh', 'gbelle'],
+    definition:
+      'Trouble, controversy, problem, or chaos. Often used when someone finds themselves in a difficult or dramatic situation.',
+    additional_definitions: [
+      'A serious dispute or misunderstanding between people that requires settling.',
+    ],
+    example: 'My brother in big gbelleh now.',
+    example_translation: 'My brother is in big trouble right now.',
+    region: 'Montserrado',
+    cultural_notes:
+      'Widely used across Liberia in everyday conversation to describe serious trouble, drama, or a mess you want to avoid.',
+    related_words: ['palava', 'wahala', 'katakata'],
+    audio: { url: '', duration_seconds: 1.4, file_format: 'audio/webm' },
+    tags: ['everyday', 'trouble'],
+    contributor: 'KoloHQ Team (Verified)',
+    status: 'approved',
+  },
+  {
+    id: 'sample-002',
+    slug: 'pepper-jar',
+    word: 'Pepper jar',
+    category: 'phrase',
+    part_of_speech: 'noun',
+    pronunciation: 'peh-peh jah',
+    ipa: '/pɛ.pɛ dʒɑː/',
+    alternative_spellings: ['peppeh jar'],
+    definition:
+      'A common phrase used to refer to the fleshy, muscular back part of the lower leg, between the knee and ankle (calf in standard English).',
+    example: 'After that long football match, my whole pepper jar hurting me.',
+    example_translation: 'After that long football match, my calf is hurting.',
+    region: 'Maryland',
+    cultural_notes:
+      'One of Liberia’s most vivid anatomical terms, comparing the rounded shape of the calf muscle to a pepper jar.',
+    related_words: ['mata-kpoh'],
+    audio: null,
+    tags: ['anatomy', 'regional'],
+    contributor: 'Augustine K. Davis',
+    status: 'approved',
+  },
+  {
+    id: 'sample-003',
+    slug: 'satoka',
+    word: 'Satoka',
+    category: 'word',
+    part_of_speech: 'noun',
+    pronunciation: 'sah-toh-kah',
+    ipa: '/sɑ.toʊ.kɑ/',
+    alternative_spellings: ['satokah'],
+    definition:
+      "An expression referring to one's belongings, luggage, load, or possessions. Can also describe burdens or things someone has to carry, physically or figuratively.",
+    example: 'Pack your satoka quick, the car leaving!',
+    example_translation: 'Pack your belongings quickly, the car is leaving!',
+    region: 'Nationwide',
+    cultural_notes:
+      'Used both for physical travel bags and for emotional or financial responsibilities someone carries.',
+    related_words: ['load', 'water-piako'],
+    audio: null,
+    tags: ['everyday', 'travel'],
+    contributor: 'Melvin Wanho Dennis',
+    status: 'approved',
+  },
+  {
+    id: 'sample-004',
+    slug: 'la-ay',
+    word: 'La ay',
+    category: 'word',
+    part_of_speech: 'expression',
+    pronunciation: 'lah ay',
+    ipa: '/lɑ eɪ/',
+    alternative_spellings: ['da it', 'la it'],
+    definition: "That's it; that's the exact point or outcome.",
+    example: 'You finish the whole work already? La ay!',
+    example_translation: "You finished all the work already? That's it!",
+    region: 'Nationwide',
+    cultural_notes:
+      'A quick conversational closer or affirmation used when someone nails a point or finishes a task.',
+    related_words: ['i-freh'],
+    audio: null,
+    tags: ['everyday', 'conversation'],
+    contributor: 'Beatrice',
+    status: 'approved',
+  },
+  {
+    id: 'sample-005',
+    slug: 'i-freh',
+    word: 'I Freh',
+    category: 'slang',
+    part_of_speech: 'phrase',
+    pronunciation: 'ah freh',
+    ipa: '/aɪ frɛ/',
+    alternative_spellings: ['I fresh', 'A freh'],
+    definition: "I'm doing good / fine; everything is cool with me.",
+    example: 'How you doing today? — Man, I freh.',
+    example_translation: "How are you doing today? — Man, I'm good.",
+    region: 'Montserrado',
+    cultural_notes:
+      'Common casual greeting response, especially among youth and friends in Monrovia.',
+    related_words: ['la-ay', 'item-13'],
+    audio: null,
+    tags: ['greetings', 'slang'],
+    contributor: 'David Kolleh',
+    status: 'approved',
+  },
+  {
+    id: 'sample-006',
+    slug: 'watin-u-wan-teh-me-la-i-na-hear-ye',
+    word: 'Watin u wan teh me la I na hear ye',
+    category: 'phrase',
+    part_of_speech: 'phrase',
+    pronunciation: 'wah-tin yoo wahn teh mee lah ah nah heh yeh',
+    alternative_spellings: ['Watin you want tell me'],
+    definition:
+      "What do you want to tell me that I haven't heard already? Used to show skepticism or familiarity with an old excuse.",
+    example: 'Save your story—watin u wan teh me la I na hear ye?',
+    example_translation:
+      "Save your story—what could you possibly tell me that I haven't heard before?",
+    region: 'Bong county',
+    cultural_notes:
+      'A classic rhetorical comeback when someone tries to repeat an excuse or gossip you already know.',
+    related_words: ['gbelleh'],
+    audio: null,
+    tags: ['conversation', 'regional'],
+    contributor: 'Etta',
+    status: 'approved',
+  },
+  {
+    id: 'sample-007',
+    slug: 'water-piako',
+    word: 'Water Piako',
+    category: 'phrase',
+    part_of_speech: 'noun',
+    pronunciation: 'wah-tah pee-ah-koh',
+    ipa: '/wɔ.tə pi.ɑ.koʊ/',
+    alternative_spellings: ['water pyako'],
+    definition:
+      'A black rubber school shoe known for being water-resistant and shiny, though it gets very hot and uncomfortable in the scorching sun.',
+    example: 'Rain coming down heavy, better wear your Water Piako for school.',
+    example_translation:
+      'It is raining heavily; you had better wear your rubber school shoes.',
+    region: 'Nationwide',
+    cultural_notes:
+      'Well-known everyday item in Liberian school culture, especially during the rainy season.',
+    related_words: ['satoka', 'item-13'],
+    audio: null,
+    tags: ['culture', 'school'],
+    contributor: 'Melvin Wanho Dennis',
+    status: 'approved',
+  },
+  {
+    id: 'sample-008',
+    slug: 'item-13',
+    word: 'Item 13',
+    category: 'expression',
+    part_of_speech: 'noun',
+    pronunciation: 'eye-tem ther-teen',
+    ipa: '/aɪ.təm θɜːr.tiːn/',
+    alternative_spellings: ['Item Thirteen'],
+    definition:
+      'A popular Liberian expression referring to food or refreshments served at an event, usually near the end of the program—regardless of whether it is actually the 13th item.',
+    example: 'Stay around till the program finish, Item 13 about to come out.',
+    example_translation:
+      'Stick around until the program ends; the food and refreshments are about to be served.',
+    region: 'Nationwide',
+    cultural_notes:
+      'Iconic Liberian event and celebration slang. Even if a printed program only has 8 items, refreshments are humorously called "Item 13."',
+    related_words: ['i-freh', 'water-piako'],
+    audio: null,
+    tags: ['culture', 'food', 'events'],
+    contributor: 'Melvin Wanho Dennis',
+    status: 'approved',
+  },
+  {
+    id: 'sample-009',
+    slug: 'mata-kpoh',
+    word: 'Mata / Kpoh',
+    category: 'word',
+    part_of_speech: 'noun',
+    pronunciation: 'mah-tah / kpoh',
+    ipa: '/mɑ.tɑ/ · /kpɔ/',
+    alternative_spellings: ['Mata', 'Kpoh'],
+    definition:
+      'The forehead—the upper part of the face between the eyebrows and the hairline.',
+    example: 'He wipe the sweat off his mata before talking.',
+    example_translation: 'He wiped the sweat off his forehead before speaking.',
+    region: 'Nationwide',
+    cultural_notes:
+      'Used interchangeably across many Liberian communities when referring to the forehead.',
+    related_words: ['pepper-jar'],
+    audio: null,
+    tags: ['anatomy'],
+    contributor: 'Melvin Wanho Dennis',
+    status: 'approved',
+  },
+  {
+    id: 'sample-010',
+    slug: 'scrapper-on-scra',
+    word: 'Scrapper on scra',
+    category: 'slang',
+    part_of_speech: 'noun',
+    pronunciation: 'skrah-pah ohn skrah',
+    alternative_spellings: ['scrapper on skra'],
+    definition:
+      "A humorous Liberian slang expression describing someone who is struggling financially and actively hustling to survive (combining 'scrapper', a hustler or broke person, and 'scra', being broke).",
+    example: 'Right now the boy just scrapper on scra, but he still pushing.',
+    example_translation:
+      'Right now he is broke and hustling hard, but he keeps pushing.',
+    region: 'Montserrado',
+    cultural_notes:
+      'A witty street-level expression capturing resilience and humor even during tough economic times.',
+    related_words: ['gbelleh', 'i-freh'],
+    audio: null,
+    tags: ['slang', 'humor'],
+    contributor: 'Melvin Wanho Dennis',
+    status: 'approved',
+  },
+];
+
+export const POPULAR_SEARCHES: string[] = [
+  'gbelleh',
+  'item-13',
+  'i-freh',
+  'pepper-jar',
+  'water-piako',
+  'satoka',
+  'la-ay',
+];
+
+export const DAILY_WORD_GAMES: WordGame[] = [
+  {
+    id: 'koloqua-9',
+    title: '9 Words',
+    subtitle: 'Unscramble Koloqua roots',
+    badge: 'Daily',
+    accentColor: '#0057ff',
+  },
+  {
+    id: 'wordfork',
+    title: 'WordFork',
+    subtitle: 'Pick the right Koloqua gloss',
+    badge: 'Quick Play',
+    accentColor: '#0049d7',
+  },
+  {
+    id: 'kolo-quiz',
+    title: 'Daily Quiz',
+    subtitle: 'Test your Monrovia slang',
+    badge: '5 Questions',
+    accentColor: '#4db251',
+  },
+];
+
+export const FEATURED_ARTICLES: FeaturedArticle[] = [
+  {
+    id: 'art-1',
+    categoryLabel: 'Liberian Culture',
+    title: 'How "Item 13" Became Liberia’s Favorite Program Tradition',
+    excerpt:
+      'Why refreshments at church, school, and community events are almost always called Item 13—even when there are only eight items on the sheet.',
+    readTime: '3 min read',
+    accentColor: '#0057ff',
+    relatedSlug: 'item-13',
+    body: [
+      'Attend almost any formal program in Monrovia, Buchanan, or Gbarnga and you will hear whispered anticipation for "Item 13" as the closing remarks wind down.',
+      'Historically, printed event agendas listed speeches, songs, and votes of thanks up to around twelve items—leaving refreshments for the very end. Over time, "Item 13" became affectionate shorthand for food and drinks at any gathering.',
+    ],
+  },
+  {
+    id: 'art-2',
+    categoryLabel: 'Word Origins',
+    title: 'Body Parts in Koloqua: From "Pepper Jar" to "Mata"',
+    excerpt:
+      'Discover the vivid metaphors behind everyday Liberian terms for the lower leg, forehead, and more.',
+    readTime: '4 min read',
+    accentColor: '#0049d7',
+    relatedSlug: 'pepper-jar',
+    body: [
+      'Koloqua shines in visual storytelling. Calling the calf muscle a "pepper jar" immediately paints a picture of its rounded shape.',
+      'Across counties like Maryland and Montserrado, local languages blend seamlessly with English roots to create expressive everyday vocabulary.',
+    ],
+  },
+  {
+    id: 'art-3',
+    categoryLabel: 'Rainy Season Life',
+    title: 'Why Every Liberian Student Knows "Water Piako"',
+    excerpt:
+      'The story of the shiny black rubber school shoe built to survive heavy downpours.',
+    readTime: '2 min read',
+    accentColor: '#4db251',
+    relatedSlug: 'water-piako',
+    body: [
+      'During Liberia’s rainy season, mud and puddles turn the walk to school into an obstacle course. Water Piako became a household name for durable, waterproof rubber shoes.',
+    ],
+  },
+  {
+    id: 'art-4',
+    categoryLabel: 'Street Slang',
+    title: 'Decoding "Scrapper on Scra" and Everyday Resilience',
+    excerpt:
+      'How Liberian youth use humor and wordplay to talk about hustling through tough days.',
+    readTime: '3 min read',
+    accentColor: '#002670',
+    relatedSlug: 'scrapper-on-scra',
+    body: [
+      'Combining "scrapper" (a hustler) with "scra" (being broke) is classic Koloqua wordplay—turning financial stress into a shared laugh.',
+    ],
+  },
+];
+
+export const TRENDING_CULTURAL: TrendingItem[] = [
+  {
+    slug: 'item-13',
+    word: 'Item 13',
+    emojis: '🍲🎉',
+    categoryTag: 'Pop Culture',
+    shortMeaning: 'Food or refreshments served at the end of an event.',
+    region: 'Nationwide',
+  },
+  {
+    slug: 'scrapper-on-scra',
+    word: 'Scrapper on scra',
+    emojis: '💪💵',
+    categoryTag: 'Slang',
+    shortMeaning: 'Humorous slang for hustling hard while broke.',
+    region: 'Montserrado',
+  },
+  {
+    slug: 'i-freh',
+    word: 'I Freh',
+    emojis: '😎✨',
+    categoryTag: 'Expressions',
+    shortMeaning: "Casual greeting reply meaning \"I'm doing good.\"",
+    region: 'Montserrado',
+  },
+  {
+    slug: 'water-piako',
+    word: 'Water Piako',
+    emojis: '👞🌧️',
+    categoryTag: 'Everyday',
+    shortMeaning: 'Shiny black rubber school shoes for rainy-season walks.',
+    region: 'Nationwide',
+  },
+];
