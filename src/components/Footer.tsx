@@ -6,6 +6,9 @@ interface FooterProps {
   entries: KoloquaEntry[];
   onGoHome: () => void;
   onSelectEntry: (slug: string) => void;
+  onOpenFeatured: () => void;
+  onOpenGames: () => void;
+  onOpenAbout: () => void;
   onNavigateSection: (sectionId: string) => void;
   onOpenContribute: () => void;
 }
@@ -14,6 +17,9 @@ export const Footer: React.FC<FooterProps> = ({
   entries,
   onGoHome,
   onSelectEntry,
+  onOpenFeatured,
+  onOpenGames,
+  onOpenAbout,
   onNavigateSection,
   onOpenContribute,
 }) => {
@@ -70,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigateSection('daily-games')}
+                  onClick={onOpenGames}
                   className="hover:text-[#0057ff] transition-colors"
                 >
                   Daily Word Games
@@ -79,7 +85,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigateSection('featured-articles')}
+                  onClick={onOpenFeatured}
                   className="hover:text-[#0057ff] transition-colors"
                 >
                   Featured Articles
@@ -124,10 +130,19 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   type="button"
+                  onClick={onOpenAbout}
+                  className="hover:text-[#0057ff] transition-colors"
+                >
+                  About Koloqua Dictionary
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onNavigateSection('trending-cultural')}
                   className="hover:text-[#0057ff] transition-colors"
                 >
-                  Cultural Guide
+                  Trending Words
                 </button>
               </li>
               <li>

@@ -6,12 +6,14 @@ interface ArticleModalProps {
   article: FeaturedArticle | null;
   onClose: () => void;
   onSelectEntry: (slug: string) => void;
+  onOpenArticlePage?: (articleId: string) => void;
 }
 
 export const ArticleModal: React.FC<ArticleModalProps> = ({
   article,
   onClose,
   onSelectEntry,
+  onOpenArticlePage,
 }) => {
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
@@ -82,17 +84,31 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
               <BookOpen className="w-4 h-4 text-[#0057ff]" />
               <span>Featured in this story</span>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onSelectEntry(article.relatedSlug);
-              }}
-              className="h-[42px] px-5 rounded-[10px] bg-[#0057ff] hover:bg-[#0049d7] text-white font-semibold text-[14px] inline-flex items-center justify-center gap-2 transition-colors"
-            >
-              Explore Dictionary Entry
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              {onOpenArticlePage && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenArticlePage(article.id);
+                  }}
+                  className="h-[42px] px-4 rounded-[10px] border border-[#0057ff] text-[#0057ff] hover:bg-[#ebf2ff] font-semibold text-[14px] inline-flex items-center justify-center transition-colors"
+                >
+                  Full Article Page
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onSelectEntry(article.relatedSlug);
+                }}
+                className="h-[42px] px-5 rounded-[10px] bg-[#0057ff] hover:bg-[#0049d7] text-white font-semibold text-[14px] inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                Explore Entry
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

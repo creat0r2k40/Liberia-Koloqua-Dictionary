@@ -18,11 +18,12 @@ interface WordEntryPageProps {
   entry: KoloquaEntry;
   entries: KoloquaEntry[];
   slangOnly: boolean;
-  onToggleSlang: () => void;
   onOpenDrawer: () => void;
   onGoHome: () => void;
   onSelectEntry: (slug: string) => void;
-  onNavigateSection: (sectionId: string) => void;
+  onOpenFeatured: () => void;
+  onOpenGames: () => void;
+  onOpenAbout: () => void;
   onOpenContribute: (prefill?: string) => void;
 }
 
@@ -32,11 +33,12 @@ export const WordEntryPage: React.FC<WordEntryPageProps> = ({
   entry,
   entries,
   slangOnly,
-  onToggleSlang,
   onOpenDrawer,
   onGoHome,
   onSelectEntry,
-  onNavigateSection,
+  onOpenFeatured,
+  onOpenGames,
+  onOpenAbout,
   onOpenContribute,
 }) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -79,13 +81,15 @@ export const WordEntryPage: React.FC<WordEntryPageProps> = ({
     <div className="min-h-screen bg-white">
       <Header
         variant="entry"
+        activePage="entry"
         entries={entries}
         slangOnly={slangOnly}
-        onToggleSlang={onToggleSlang}
         onOpenDrawer={onOpenDrawer}
         onGoHome={onGoHome}
         onSelectEntry={onSelectEntry}
-        onNavigateSection={onNavigateSection}
+        onOpenFeatured={onOpenFeatured}
+        onOpenGames={onOpenGames}
+        onOpenAbout={onOpenAbout}
         onOpenContribute={onOpenContribute}
       />
 

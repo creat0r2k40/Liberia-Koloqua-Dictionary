@@ -1,29 +1,35 @@
 import React from 'react';
-import { Flame, Menu } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { KoloquaEntry } from '../types/dictionary';
 import { SearchBar } from './SearchBar';
 
+export type ActivePage = 'home' | 'entry' | 'featured' | 'games' | 'about';
+
 interface HeaderProps {
   variant: 'home' | 'entry';
+  activePage?: ActivePage;
   entries: KoloquaEntry[];
-  slangOnly: boolean;
-  onToggleSlang: () => void;
+  slangOnly?: boolean;
   onOpenDrawer: () => void;
   onGoHome: () => void;
   onSelectEntry: (slug: string) => void;
-  onNavigateSection: (sectionId: string) => void;
+  onOpenFeatured: () => void;
+  onOpenGames: () => void;
+  onOpenAbout: () => void;
   onOpenContribute: (prefill?: string) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   variant,
+  activePage = 'home',
   entries,
-  slangOnly,
-  onToggleSlang,
+  slangOnly = false,
   onOpenDrawer,
   onGoHome,
   onSelectEntry,
-  onNavigateSection,
+  onOpenFeatured,
+  onOpenGames,
+  onOpenAbout,
   onOpenContribute,
 }) => {
   if (variant === 'home') {
@@ -34,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={onOpenDrawer}
             aria-label="Open navigation menu"
-            className="w-[24px] h-[64px] flex items-center justify-center text-white hover:opacity-85 transition-opacity shrink-0"
+            className="w-[24px] h-[64px] flex md:hidden items-center justify-center text-white hover:opacity-85 transition-opacity shrink-0"
           >
             <Menu className="w-6 h-6" />
           </button>
@@ -69,22 +75,48 @@ export const Header: React.FC<HeaderProps> = ({
           <span>Koloqua.com</span>
         </a>
 
-        <div className="flex items-center gap-4 shrink-0">
-          <button
-            type="button"
-            onClick={onToggleSlang}
-            aria-pressed={slangOnly}
-            title={slangOnly ? 'Showing Slang & Expressions only' : 'Toggle Slang Mode'}
-            className={`h-[34px] px-3 rounded-full flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
-              slangOnly
-                ? 'bg-white text-[#0049d7]'
-                : 'bg-[rgba(255,255,255,0.14)] hover:bg-[rgba(255,255,255,0.24)] text-white'
+        {/* Mobile right spacer to keep mobile logo centered */}
+        <div className="w-[24px] md:hidden shrink-0" aria-hidden="true" />
+
+        {/* Desktop Header Navigation Links: Featured, Games, About */}
+        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6 shrink-0">
+          <a
+            href="/featured"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenFeatured();
+            }}
+            className={`text-[15px] font-semibold text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
+              activePage === 'featured' ? 'underline' : ''
             }`}
           >
-            <Flame className="w-4 h-4" />
-            <span className="hidden sm:inline">Slang</span>
-          </button>
-        </div>
+            Featured
+          </a>
+          <a
+            href="/games"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenGames();
+            }}
+            className={`text-[15px] font-semibold text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
+              activePage === 'games' ? 'underline' : ''
+            }`}
+          >
+            Games
+          </a>
+          <a
+            href="/about"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenAbout();
+            }}
+            className={`text-[15px] font-semibold text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
+              activePage === 'about' ? 'underline' : ''
+            }`}
+          >
+            About
+          </a>
+        </nav>
       </header>
     );
   }
@@ -96,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({
           type="button"
           onClick={onOpenDrawer}
           aria-label="Open navigation menu"
-          className="w-[24px] h-[24px] flex items-center justify-center text-white hover:opacity-85 transition-opacity shrink-0"
+          className="w-[24px] h-[24px] flex lg:hidden items-center justify-center text-white hover:opacity-85 transition-opacity shrink-0"
         >
           <Menu className="w-6 h-6" />
         </button>
@@ -131,50 +163,50 @@ export const Header: React.FC<HeaderProps> = ({
         aria-label="Primary sections"
         className="hidden lg:flex items-center gap-6 shrink-0"
       >
-        <button
-          type="button"
-          onClick={() => onNavigateSection('featured-articles')}
-          className="text-[14px] font-semibold text-white hover:underline whitespace-nowrap shrink-0"
+        <a
+          href="/featured"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenFeatured();
+          }}
+          className={`text-[14px] font-semibold text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
+            activePage === 'featured' ? 'underline' : ''
+          }`}
         >
           Featured
-        </button>
-        <button
-          type="button"
-          onClick={() => onNavigateSection('daily-games')}
-          className="text-[14px] font-semibold text-white hover:underline whitespace-nowrap shrink-0"
+        </a>
+        <a
+          href="/games"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenGames();
+          }}
+          className={`text-[14px] font-semibold text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
+            activePage === 'games' ? 'underline' : ''
+          }`}
         >
           Games
-        </button>
-        <button
-          type="button"
-          onClick={() => onNavigateSection('trending-cultural')}
-          className="text-[14px] font-semibold text-white hover:underline whitespace-nowrap shrink-0"
+        </a>
+        <a
+          href="/about"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenAbout();
+          }}
+          className={`text-[14px] font-semibold text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
+            activePage === 'about' ? 'underline' : ''
+          }`}
         >
-          Cultural
-        </button>
+          About
+        </a>
         <button
           type="button"
           onClick={() => onOpenContribute()}
-          className="text-[14px] font-semibold text-white hover:underline whitespace-nowrap shrink-0"
+          className="text-[14px] font-semibold text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0"
         >
           Contribute
         </button>
       </nav>
-
-      <button
-        type="button"
-        onClick={onToggleSlang}
-        aria-pressed={slangOnly}
-        title={slangOnly ? 'Slang Filter Active' : 'Toggle Slang Mode'}
-        className={`h-[34px] px-3 rounded-full flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
-          slangOnly
-            ? 'bg-white text-[#0057ff]'
-            : 'bg-[rgba(255,255,255,0.16)] hover:bg-[rgba(255,255,255,0.28)] text-white'
-        }`}
-      >
-        <Flame className="w-4 h-4" />
-        <span className="hidden sm:inline">Slang</span>
-      </button>
     </header>
   );
 };

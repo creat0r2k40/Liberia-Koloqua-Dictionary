@@ -44,6 +44,12 @@ export interface WordGame {
   accentColor: string;
 }
 
+export interface ArticleSection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
 export interface FeaturedArticle {
   id: string;
   categoryLabel: string;
@@ -52,7 +58,10 @@ export interface FeaturedArticle {
   readTime: string;
   accentColor: string;
   relatedSlug: string;
+  author?: string;
+  publishedDate?: string;
   body: string[];
+  sections?: ArticleSection[];
 }
 
 export interface TrendingItem {

@@ -1,5 +1,16 @@
 import React, { useEffect } from 'react';
-import { BookOpen, Flame, Gamepad2, Globe, Home, Plus, Sparkles, X } from 'lucide-react';
+import {
+  BookOpen,
+  Flame,
+  Gamepad2,
+  Globe,
+  Home,
+  Info,
+  Newspaper,
+  Plus,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { KoloquaEntry } from '../types/dictionary';
 
 interface NavDrawerProps {
@@ -10,6 +21,9 @@ interface NavDrawerProps {
   onToggleSlang: () => void;
   onGoHome: () => void;
   onSelectEntry: (slug: string) => void;
+  onOpenFeatured: () => void;
+  onOpenGames: () => void;
+  onOpenAbout: () => void;
   onNavigateSection: (sectionId: string) => void;
   onOpenContribute: () => void;
 }
@@ -22,6 +36,9 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
   onToggleSlang,
   onGoHome,
   onSelectEntry,
+  onOpenFeatured,
+  onOpenGames,
+  onOpenAbout,
   onNavigateSection,
   onOpenContribute,
 }) => {
@@ -88,6 +105,39 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
             <button
               type="button"
               onClick={() => {
+                onOpenFeatured();
+                onClose();
+              }}
+              className="w-full px-3 py-2.5 rounded-[8px] flex items-center gap-3 text-[15px] font-semibold text-[rgba(0,0,0,0.88)] hover:bg-[#f1f4f9] transition-colors text-left"
+            >
+              <Newspaper className="w-4 h-4 text-[#0057ff]" />
+              Featured
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onOpenGames();
+                onClose();
+              }}
+              className="w-full px-3 py-2.5 rounded-[8px] flex items-center gap-3 text-[15px] font-semibold text-[rgba(0,0,0,0.88)] hover:bg-[#f1f4f9] transition-colors text-left"
+            >
+              <Gamepad2 className="w-4 h-4 text-[#0057ff]" />
+              Games
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onOpenAbout();
+                onClose();
+              }}
+              className="w-full px-3 py-2.5 rounded-[8px] flex items-center gap-3 text-[15px] font-semibold text-[rgba(0,0,0,0.88)] hover:bg-[#f1f4f9] transition-colors text-left"
+            >
+              <Info className="w-4 h-4 text-[#0057ff]" />
+              About
+            </button>
+            <button
+              type="button"
+              onClick={() => {
                 onSelectEntry('gbelleh');
                 onClose();
               }}
@@ -110,24 +160,13 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
             <button
               type="button"
               onClick={() => {
-                onNavigateSection('daily-games');
-                onClose();
-              }}
-              className="w-full px-3 py-2.5 rounded-[8px] flex items-center gap-3 text-[15px] font-semibold text-[rgba(0,0,0,0.88)] hover:bg-[#f1f4f9] transition-colors text-left"
-            >
-              <Gamepad2 className="w-4 h-4 text-[#0057ff]" />
-              Daily Word Games
-            </button>
-            <button
-              type="button"
-              onClick={() => {
                 onNavigateSection('trending-cultural');
                 onClose();
               }}
               className="w-full px-3 py-2.5 rounded-[8px] flex items-center gap-3 text-[15px] font-semibold text-[rgba(0,0,0,0.88)] hover:bg-[#f1f4f9] transition-colors text-left"
             >
               <Globe className="w-4 h-4 text-[#0057ff]" />
-              Trending & Cultural
+              Trending Words
             </button>
           </div>
 

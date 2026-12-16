@@ -31,7 +31,9 @@ interface HomepageProps {
   onOpenDrawer: () => void;
   onGoHome: () => void;
   onSelectEntry: (slug: string) => void;
-  onNavigateSection: (sectionId: string) => void;
+  onOpenFeatured: () => void;
+  onOpenGames: () => void;
+  onOpenAbout: () => void;
   onOpenGame: (game: WordGame) => void;
   onOpenArticle: (article: FeaturedArticle) => void;
   onOpenContribute: (prefill?: string) => void;
@@ -52,7 +54,9 @@ export const Homepage: React.FC<HomepageProps> = ({
   onOpenDrawer,
   onGoHome,
   onSelectEntry,
-  onNavigateSection,
+  onOpenFeatured,
+  onOpenGames,
+  onOpenAbout,
   onOpenGame,
   onOpenArticle,
   onOpenContribute,
@@ -78,7 +82,7 @@ export const Homepage: React.FC<HomepageProps> = ({
     : entries;
 
   const heroArticle = FEATURED_ARTICLES[0];
-  const listArticles = FEATURED_ARTICLES.slice(1);
+  const listArticles = FEATURED_ARTICLES.slice(1, 4);
 
   return (
     <div className="min-h-screen bg-white">
@@ -88,11 +92,19 @@ export const Homepage: React.FC<HomepageProps> = ({
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-0 overflow-hidden"
         >
+          {/* Mobile: custom 3x5 county flags image fitted cleanly */}
+          <img
+            src="/assets/aistudio/Liberian_Dictionary___Mobile_Hero_Background_13ce15d3.png"
+            alt=""
+            referrerPolicy="no-referrer"
+            className="block md:hidden w-full h-full object-fill"
+          />
+          {/* Tablet & Desktop: full 15-flag grid fitted cleanly edge-to-edge */}
           <img
             src="/assets/aistudio/Untitled_36060eee.png"
             alt=""
             referrerPolicy="no-referrer"
-            className="w-full h-[199%] max-w-none object-fill object-top"
+            className="hidden md:block w-full h-[199%] max-w-none object-fill object-top"
           />
           <div className="absolute inset-0 bg-black/40" />
         </div>
@@ -100,13 +112,15 @@ export const Homepage: React.FC<HomepageProps> = ({
         <div className="relative z-10">
           <Header
             variant="home"
+            activePage="home"
             entries={entries}
             slangOnly={slangOnly}
-            onToggleSlang={onToggleSlang}
             onOpenDrawer={onOpenDrawer}
             onGoHome={onGoHome}
             onSelectEntry={onSelectEntry}
-            onNavigateSection={onNavigateSection}
+            onOpenFeatured={onOpenFeatured}
+            onOpenGames={onOpenGames}
+            onOpenAbout={onOpenAbout}
             onOpenContribute={onOpenContribute}
           />
 

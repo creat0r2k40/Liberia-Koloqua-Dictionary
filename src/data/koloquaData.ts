@@ -314,9 +314,38 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
     readTime: '3 min read',
     accentColor: '#0057ff',
     relatedSlug: 'item-13',
+    author: 'Melvin Wanho Dennis',
+    publishedDate: 'Updated December 2026',
     body: [
       'Attend almost any formal program in Monrovia, Buchanan, or Gbarnga and you will hear whispered anticipation for "Item 13" as the closing remarks wind down.',
       'Historically, printed event agendas listed speeches, songs, and votes of thanks up to around twelve items—leaving refreshments for the very end. Over time, "Item 13" became affectionate shorthand for food and drinks at any gathering.',
+    ],
+    sections: [
+      {
+        heading: 'What does "Item 13" mean?',
+        paragraphs: [
+          'In Liberian English and Koloqua, "Item 13" refers to the food, snacks, or refreshments served at a community gathering, church service, wedding reception, or graduation ceremony.',
+          'Even when an event bulletin only lists seven or eight formal agenda items, guests and MCs alike playfully announce that "Item 13" is coming next.',
+        ],
+      },
+      {
+        heading: 'Where did the phrase come from?',
+        paragraphs: [
+          'Printed church and school programs traditionally followed a formal twelve-part order—opening prayer, welcome remarks, choir selections, keynote address, vote of thanks, and benediction. Refreshments always sat at the end, informally taking slot thirteen.',
+          'Over decades, the number stuck in popular culture as a warm code word for fellowship over a meal.',
+        ],
+        bullets: [
+          'Used across all 15 counties, from Montserrado to Maryland.',
+          'Often spoken with humor when speeches run long and guests are hungry.',
+          'Frequently paired with phrases like "stay around for Item 13."',
+        ],
+      },
+      {
+        heading: 'How to use "Item 13" in conversation',
+        paragraphs: [
+          'You can use "Item 13" as a noun in casual or polite conversation among friends, colleagues, and event hosts.',
+        ],
+      },
     ],
   },
   {
@@ -328,9 +357,30 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
     readTime: '4 min read',
     accentColor: '#0049d7',
     relatedSlug: 'pepper-jar',
+    author: 'Augustine K. Davis',
+    publishedDate: 'December 2026',
     body: [
       'Koloqua shines in visual storytelling. Calling the calf muscle a "pepper jar" immediately paints a picture of its rounded shape.',
       'Across counties like Maryland and Montserrado, local languages blend seamlessly with English roots to create expressive everyday vocabulary.',
+    ],
+    sections: [
+      {
+        heading: 'Why "Pepper Jar" describes the calf',
+        paragraphs: [
+          'In Maryland County and across Liberia, "pepper jar" refers to the fleshy, muscular back part of the lower leg between the knee and ankle. The metaphor compares the rounded muscle to a traditional kitchen pepper jar.',
+        ],
+      },
+      {
+        heading: 'Meet "Mata" and "Kpoh"',
+        paragraphs: [
+          'When talking about the forehead, speakers across Liberia commonly use "mata" or "kpoh" interchangeably in everyday speech.',
+        ],
+        bullets: [
+          'Pepper jar — the calf of the lower leg.',
+          'Mata / Kpoh — the forehead above the eyebrows.',
+          'Rich anatomical imagery rooted in Liberian daily life.',
+        ],
+      },
     ],
   },
   {
@@ -342,8 +392,19 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
     readTime: '2 min read',
     accentColor: '#4db251',
     relatedSlug: 'water-piako',
+    author: 'Melvin Wanho Dennis',
+    publishedDate: 'November 2026',
     body: [
       'During Liberia’s rainy season, mud and puddles turn the walk to school into an obstacle course. Water Piako became a household name for durable, waterproof rubber shoes.',
+    ],
+    sections: [
+      {
+        heading: 'Built for Monrovia downpours',
+        paragraphs: [
+          'From May through October, heavy coastal rains transform neighborhood paths and schoolyards. "Water Piako" refers to the glossy, molded black rubber school shoe worn by generations of students to keep feet dry.',
+          'Its trademark trade-off is famous too: waterproof in the rain, yet notoriously hot when the afternoon sun breaks through.',
+        ],
+      },
     ],
   },
   {
@@ -355,8 +416,70 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
     readTime: '3 min read',
     accentColor: '#002670',
     relatedSlug: 'scrapper-on-scra',
+    author: 'David Kolleh',
+    publishedDate: 'November 2026',
     body: [
       'Combining "scrapper" (a hustler) with "scra" (being broke) is classic Koloqua wordplay—turning financial stress into a shared laugh.',
+    ],
+    sections: [
+      {
+        heading: 'Wordplay with grit and humor',
+        paragraphs: [
+          'Monrovia street slang thrives on rhythmic doubling and creative remixing. "Scrapper on scra" pairs "scrapper" (someone out hustling to make ends meet) with "scra" (short on cash).',
+          'Far from defeatist, the phrase carries pride in persistence—acknowledging tight times while staying on the move.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'art-5',
+    categoryLabel: 'Everyday Expressions',
+    title: 'How to Answer "How You Doing?" with "I Freh" and "La ay"',
+    excerpt:
+      'Two short, upbeat Koloqua phrases that keep conversations flowing from Red Light to Sinkor.',
+    readTime: '3 min read',
+    accentColor: '#0057ff',
+    relatedSlug: 'i-freh',
+    author: 'Beatrice & David Kolleh',
+    publishedDate: 'October 2026',
+    body: [
+      'Great greetings set the tone for the whole day. In Liberia, saying "I Freh" instantly signals that everything is cool, while "La ay" wraps up a point with unmistakable finality.',
+    ],
+    sections: [
+      {
+        heading: 'Quick conversational openers & closers',
+        paragraphs: [
+          'When a friend asks how your day is going, replying "Man, I freh" communicates relaxed confidence.',
+          'And once a job is finished or someone nails the exact truth, "La ay!" seals the conversation.',
+        ],
+        bullets: [
+          'I Freh — "I am doing good / everything is fine."',
+          'La ay — "That’s it; that’s the exact point."',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'art-6',
+    categoryLabel: 'Liberian Culture',
+    title: 'Pack Your "Satoka": Travel & Burden Vocabulary in Koloqua',
+    excerpt:
+      'How one versatile word captures everything from a suitcase on a highway bus to life’s heavier responsibilities.',
+    readTime: '3 min read',
+    accentColor: '#0049d7',
+    relatedSlug: 'satoka',
+    author: 'KoloHQ Editorial Team',
+    publishedDate: 'October 2026',
+    body: [
+      'Whether loading bags onto a taxi bound for Gbarnga or describing responsibilities at home, "satoka" covers both literal luggage and figurative weight.',
+    ],
+    sections: [
+      {
+        heading: 'Literal bags and figurative loads',
+        paragraphs: [
+          'At transport hubs, drivers and passengers call out to pack your "satoka" before departure. In deeper conversation, elders may also use it for duties or burdens someone carries.',
+        ],
+      },
     ],
   },
 ];
