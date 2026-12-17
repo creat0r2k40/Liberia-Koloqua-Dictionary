@@ -89,7 +89,7 @@ export const GamesPage: React.FC<GamesPageProps> = ({
         {/* Page Title */}
         <div className="border-b border-[rgba(0,0,0,0.12)] pb-6 mb-8">
           <h1 className="text-[32px] md:text-[40px] font-bold text-[rgba(0,0,0,0.88)] tracking-tight leading-tight">
-            Koloqua Word Games & Puzzles
+            KoloMine Word Games & Puzzles
           </h1>
           <p className="mt-2 text-[16px] md:text-[18px] text-[rgba(0,0,0,0.64)] max-w-[700px]">
             Sharpen your Liberian vocabulary with daily word scrambles, gloss challenges, slang quizzes, and Koloqua Hurdle.

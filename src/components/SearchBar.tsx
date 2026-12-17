@@ -225,7 +225,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#0057ff] hover:bg-[#0049d7] text-white text-[14px] font-semibold transition-colors"
                 >
                   <Plus className="w-4 h-4" />
-                  Add “{query.trim()}” to Koloqua Dictionary
+                  Add “{query.trim()}” to KoloMine
                 </button>
               )}
             </div>

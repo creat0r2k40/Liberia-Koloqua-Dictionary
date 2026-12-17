@@ -44,7 +44,7 @@ export const FeaturedArticlePage: React.FC<FeaturedArticlePageProps> = ({
   const relatedEntry =
     entries.find((e) => e.slug === article.relatedSlug) || entries[0];
   const otherArticles = FEATURED_ARTICLES.filter((a) => a.id !== article.id);
-  const authorName = article.author || 'KoloHQ Editorial';
+  const authorName = article.author || 'KoloMine Editorial';
   const authorInitial = authorName.charAt(0).toUpperCase();
 
   return (

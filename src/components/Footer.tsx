@@ -1,6 +1,7 @@
 import React from 'react';
 import { POPULAR_SEARCHES } from '../data/koloquaData';
 import { KoloquaEntry } from '../types/dictionary';
+import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
   entries: KoloquaEntry[];
@@ -37,15 +38,13 @@ export const Footer: React.FC<FooterProps> = ({
               e.preventDefault();
               onGoHome();
             }}
-            className="inline-flex items-center gap-2 h-[24px] text-[#0057ff] font-bold text-[20px] tracking-tight"
+            aria-label="KoloMine Home"
+            className="inline-flex items-center justify-center hover:opacity-90 transition-opacity"
           >
-            <span className="w-6 h-6 rounded-[6px] bg-[#0057ff] text-white text-[14px] flex items-center justify-center leading-none">
-              K
-            </span>
-            <span>Koloqua.com</span>
+            <BrandLogo size="lg" variant="onLight" />
           </a>
           <p className="text-[14px] text-[rgba(0,0,0,0.64)] mt-2 max-w-[440px]">
-            Documenting Liberia’s everyday Koloqua language—words, slang, regional expressions, and community stories.
+            KoloMine documents Liberia’s everyday Koloqua language—words, slang, regional expressions, and community stories.
           </p>
         </div>
 
@@ -133,7 +132,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={onOpenAbout}
                   className="hover:text-[#0057ff] transition-colors"
                 >
-                  About Koloqua Dictionary
+                  About KoloMine
                 </button>
               </li>
               <li>
@@ -159,7 +158,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         <div className="mt-8 pt-6 border-t border-[rgba(0,0,0,0.08)] text-center text-[12px] text-[rgba(0,0,0,0.48)]">
-          © {new Date().getFullYear()} Koloqua Dictionary. Built for Liberia’s real-world language.
+          © {new Date().getFullYear()} KoloMine. Built for Liberia’s real-world Koloqua language.
         </div>
       </div>
     </footer>

@@ -104,7 +104,7 @@ export const WordEntryPage: React.FC<WordEntryPageProps> = ({
             className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0057ff] hover:underline"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to Koloqua Dictionary
+            Back to KoloMine
           </a>
         </div>
 
@@ -183,10 +183,10 @@ export const WordEntryPage: React.FC<WordEntryPageProps> = ({
               )}
             </section>
 
-            {/* Sticky Secondary Navigation (40px height, top: 64px, 8px radius tabs) */}
+            {/* Sticky Secondary Navigation (40px height, top: 68px, 8px radius tabs) */}
             <nav
               aria-label="Entry sections"
-              className="sticky top-[64px] z-30 bg-white h-[40px] mb-6 flex items-center justify-between gap-2 border-b border-[rgba(0,0,0,0.08)]"
+              className="sticky top-[68px] z-30 bg-white h-[40px] mb-6 flex items-center justify-between gap-2 border-b border-[rgba(0,0,0,0.08)]"
             >
               {/* Desktop tabs */}
               <div className="hidden sm:flex items-center gap-1">

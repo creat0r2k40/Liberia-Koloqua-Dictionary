@@ -158,7 +158,7 @@ export const FeaturedPage: React.FC<FeaturedPageProps> = ({
                 </p>
                 <div className="mt-4 pt-4 border-t border-[rgba(0,0,0,0.08)] flex items-center justify-between text-[13px] text-[rgba(0,0,0,0.56)]">
                   <span>
-                    By <strong className="text-[rgba(0,0,0,0.88)]">{leadArticle.author || 'KoloHQ Editorial'}</strong>
+                    By <strong className="text-[rgba(0,0,0,0.88)]">{leadArticle.author || 'KoloMine Editorial'}</strong>
                     {leadArticle.publishedDate ? ` · ${leadArticle.publishedDate}` : ''}
                   </span>
                   <span className="font-semibold text-[#0057ff] inline-flex items-center gap-1 group-hover:underline">
@@ -271,7 +271,7 @@ export const FeaturedPage: React.FC<FeaturedPageProps> = ({
 
                   <div className="mt-4 pt-3 border-t border-[rgba(0,0,0,0.06)] flex items-center justify-between text-[13px]">
                     <span className="text-[rgba(0,0,0,0.56)] truncate">
-                      {article.author || 'KoloHQ Editorial'}
+                      {article.author || 'KoloMine Editorial'}
                     </span>
                     <span className="font-semibold text-[#0057ff] shrink-0">
                       Read →

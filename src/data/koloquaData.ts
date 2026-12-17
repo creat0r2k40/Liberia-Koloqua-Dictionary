@@ -71,7 +71,7 @@ export const KOLOQUA_ENTRIES: KoloquaEntry[] = [
     related_words: ['palava', 'wahala', 'katakata'],
     audio: { url: '', duration_seconds: 1.4, file_format: 'audio/webm' },
     tags: ['everyday', 'trouble'],
-    contributor: 'KoloHQ Team (Verified)',
+    contributor: 'KoloMine Team (Verified)',
     status: 'approved',
   },
   {
@@ -524,7 +524,7 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
     readTime: '3 min read',
     accentColor: '#0049d7',
     relatedSlug: 'satoka',
-    author: 'KoloHQ Editorial Team',
+    author: 'KoloMine Editorial Team',
     publishedDate: 'October 2026',
     body: [
       'Whether loading bags onto a taxi bound for Gbarnga or describing responsibilities at home, "satoka" covers both literal luggage and figurative weight.',

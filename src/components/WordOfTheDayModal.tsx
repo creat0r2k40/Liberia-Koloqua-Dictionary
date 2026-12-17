@@ -224,7 +224,7 @@ export const WordOfTheDayModal: React.FC<WordOfTheDayModalProps> = ({
             </form>
 
             <p className="mt-4 text-[12px] text-[rgba(0,0,0,0.64)]">
-              By entering your email, you agree to receive daily Koloqua Word of the Day updates.
+              By entering your email, you agree to receive daily KoloMine Word of the Day updates.
             </p>
           </div>
         </div>

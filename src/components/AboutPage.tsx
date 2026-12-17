@@ -72,7 +72,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <div className="w-full xl:w-[820px] shrink-0 space-y-8">
             <header className="border-b border-[rgba(0,0,0,0.12)] pb-6">
               <h1 className="text-[32px] md:text-[40px] font-bold text-[rgba(0,0,0,0.88)] tracking-tight leading-tight">
-                About Koloqua Dictionary
+                About KoloMine
               </h1>
               <p className="mt-3 text-[18px] text-[rgba(0,0,0,0.64)] leading-relaxed">
                 Liberia’s living digital reference for Koloqua—documenting everyday words, regional expressions, street slang, proverbs, and cultural stories.
@@ -87,7 +87,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 Koloqua is the shared heartbeat of Liberian daily conversation—bridging communities from Monrovia and Montserrado to Bong, Maryland, Nimba, Lofa, and Grand Bassa. Yet for generations, many of its most vivid expressions lived almost entirely in spoken form.
               </p>
               <p className="text-[16px] leading-[1.7] text-[rgba(0,0,0,0.84)]">
-                Koloqua Dictionary preserves these words with clear definitions, phonetic pronunciation guides, IPA transcriptions, alternative spellings, and real conversational examples so speakers everywhere—at home and across the diaspora—can explore, learn, and contribute.
+                KoloMine preserves these words with clear definitions, phonetic pronunciation guides, IPA transcriptions, alternative spellings, and real conversational examples so speakers everywhere—at home and across the diaspora—can explore, learn, and contribute.
               </p>
             </section>
 
@@ -165,7 +165,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <aside className="w-full xl:w-[300px] shrink-0 space-y-6">
             <div className="rounded-[16px] border border-[rgba(0,0,0,0.12)] p-5 bg-white space-y-3">
               <h3 className="text-[16px] font-bold text-[rgba(0,0,0,0.88)]">
-                Explore Koloqua.com
+                Explore KoloMine
               </h3>
               <ul className="space-y-2 text-[14px]">
                 <li>

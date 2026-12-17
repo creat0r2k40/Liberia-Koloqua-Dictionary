@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { KoloquaEntry } from '../types/dictionary';
+import { BrandLogo } from './BrandLogo';
 
 interface NavDrawerProps {
   isOpen: boolean;
@@ -63,12 +64,9 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
         aria-label="Dictionary navigation"
         className="relative z-10 w-[310px] max-w-[85vw] h-full bg-white shadow-xl flex flex-col overflow-hidden"
       >
-        <div className="h-[64px] px-5 bg-[#0057ff] text-white flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-2 font-bold text-[18px]">
-            <span className="w-6 h-6 rounded-[6px] bg-white text-[#0057ff] text-[14px] flex items-center justify-center">
-              K
-            </span>
-            <span>Koloqua Dictionary</span>
+        <div className="h-[72px] px-5 bg-[#0057ff] text-white flex items-center justify-between shrink-0">
+          <div className="flex items-center">
+            <BrandLogo size="sm" variant="onDark" />
           </div>
           <button
             type="button"

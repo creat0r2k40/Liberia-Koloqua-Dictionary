@@ -1,6 +1,7 @@
 import React from 'react';
 import { Menu } from 'lucide-react';
 import { KoloquaEntry } from '../types/dictionary';
+import { BrandLogo } from './BrandLogo';
 import { SearchBar } from './SearchBar';
 
 export type ActivePage = 'home' | 'entry' | 'featured' | 'games' | 'about';
@@ -34,7 +35,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   if (variant === 'home') {
     return (
-      <header className="w-full h-[64px] px-6 flex items-center justify-between text-white">
+      <header className="w-full h-[72px] md:h-[84px] px-6 flex items-center justify-between text-white">
         <div className="flex items-center gap-4">
           {/* Mobile left spacer to keep mobile logo centered */}
           <div className="w-[24px] md:hidden shrink-0" aria-hidden="true" />
@@ -45,12 +46,10 @@ export const Header: React.FC<HeaderProps> = ({
               e.preventDefault();
               onGoHome();
             }}
-            className="hidden md:flex items-center gap-2 h-[24px] text-white font-bold text-[20px] tracking-tight whitespace-nowrap shrink-0"
+            aria-label="KoloMine Home"
+            className="hidden md:flex items-center shrink-0 hover:opacity-95 transition-opacity"
           >
-            <span className="inline-flex items-center justify-center w-6 h-6 rounded-[6px] bg-white text-[#0049d7] text-[15px] font-bold leading-none">
-              K
-            </span>
-            <span>Koloqua.com</span>
+            <BrandLogo size="md" variant="onDark" />
           </a>
         </div>
 
@@ -61,12 +60,10 @@ export const Header: React.FC<HeaderProps> = ({
             e.preventDefault();
             onGoHome();
           }}
-          className="md:hidden flex items-center gap-2 h-[24px] text-white font-bold text-[19px] tracking-tight whitespace-nowrap shrink-0"
+          aria-label="KoloMine Home"
+          className="md:hidden flex items-center shrink-0 hover:opacity-95 transition-opacity"
         >
-          <span className="inline-flex items-center justify-center w-6 h-6 rounded-[6px] bg-white text-[#0049d7] text-[14px] font-bold leading-none">
-            K
-          </span>
-          <span>Koloqua.com</span>
+          <BrandLogo size="md" variant="onDark" />
         </a>
 
         {/* Mobile top-right hamburger menu */}
@@ -74,7 +71,7 @@ export const Header: React.FC<HeaderProps> = ({
           type="button"
           onClick={onOpenDrawer}
           aria-label="Open navigation menu"
-          className="w-[24px] h-[64px] flex md:hidden items-center justify-center text-white hover:opacity-85 transition-opacity shrink-0"
+          className="w-[24px] h-[72px] flex md:hidden items-center justify-center text-white hover:opacity-85 transition-opacity shrink-0"
         >
           <Menu className="w-6 h-6" />
         </button>
@@ -123,7 +120,7 @@ export const Header: React.FC<HeaderProps> = ({
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full h-[64px] bg-[#0057ff] px-4 md:px-6 flex items-center justify-between gap-3 md:gap-6 text-white">
+    <header className="sticky top-0 z-50 w-full h-[68px] bg-[#0057ff] px-4 md:px-6 flex items-center justify-between gap-3 md:gap-6 text-white">
       <div className="flex items-center gap-3 md:gap-4 flex-1 min-w-0">
 
         <a
@@ -132,15 +129,10 @@ export const Header: React.FC<HeaderProps> = ({
             e.preventDefault();
             onGoHome();
           }}
-          aria-label="Koloqua Dictionary Home"
-          className="flex items-center gap-2 shrink-0"
+          aria-label="KoloMine Home"
+          className="flex items-center shrink-0 hover:opacity-95 transition-opacity"
         >
-          <span className="w-[24px] h-[24px] rounded-[6px] bg-white text-[#0057ff] font-bold text-[15px] flex items-center justify-center leading-none">
-            K
-          </span>
-          <span className="hidden xl:inline font-bold text-[17px] tracking-tight text-white whitespace-nowrap">
-            Koloqua
-          </span>
+          <BrandLogo size="sm" variant="onDark" />
         </a>
 
         <SearchBar

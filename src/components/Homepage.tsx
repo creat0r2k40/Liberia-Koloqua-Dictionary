@@ -142,7 +142,7 @@ export const Homepage: React.FC<HomepageProps> = ({
           <div className="max-w-[1052px] mx-auto px-6 pt-4 md:pt-8 flex flex-col items-center text-center">
             <div className="w-full max-w-[672px] mx-auto flex flex-col items-center">
               <h1 className="text-[28px] md:text-[36px] font-bold leading-[1.2] tracking-tight text-white text-balance mb-5">
-                The Koloqua Dictionary for Liberia’s Real World
+                KoloMine — The Koloqua Dictionary for Liberia’s Real World
               </h1>
 
             {slangOnly && (
@@ -551,7 +551,7 @@ export const Homepage: React.FC<HomepageProps> = ({
                 <span>{entries.length} live dictionary entries</span>
               </div>
               <h2 className="text-[18px] font-bold text-[rgba(0,0,0,0.88)]">
-                Grow the Koloqua Dictionary
+                Grow KoloMine
               </h2>
               <p className="text-[14px] text-[rgba(0,0,0,0.64)] mt-1.5 leading-relaxed">
                 Know a Liberian phrase, street slang, or county proverb that should be documented? Add it now.
@@ -575,7 +575,7 @@ export const Homepage: React.FC<HomepageProps> = ({
             {/* Community Contribution Card */}
             <div className="rounded-[16px] bg-white border border-[#d6e4ff] p-5 shadow-dcom-wotd">
               <h3 className="text-[18px] font-bold text-[rgba(0,0,0,0.88)]">
-                Grow the Koloqua Dictionary
+                Grow KoloMine
               </h3>
               <p className="text-[14px] text-[rgba(0,0,0,0.64)] mt-1.5 leading-relaxed">
                 Know a Liberian phrase, street slang, or county proverb that should be documented? Add it now.
