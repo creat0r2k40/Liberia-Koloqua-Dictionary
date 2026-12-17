@@ -146,8 +146,12 @@ export const Footer: React.FC<FooterProps> = ({
                 </button>
               </li>
               <li>
-                <span className="text-[rgba(0,0,0,0.48)]">
-                  {entries.length} live dictionary entries
+                <span className="inline-flex items-center gap-2 text-[rgba(0,0,0,0.48)]">
+                  <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600" />
+                  </span>
+                  <span>{entries.length} live dictionary entries</span>
                 </span>
               </li>
             </ul>

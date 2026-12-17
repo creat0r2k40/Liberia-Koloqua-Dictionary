@@ -373,7 +373,8 @@ export const ContributeModal: React.FC<ContributeModalProps> = ({
               className="h-[44px] px-6 rounded-[10px] bg-[#0057ff] hover:bg-[#0049d7] active:bg-[#003eb8] text-white font-semibold text-[15px] inline-flex items-center gap-2 transition-colors"
             >
               <Plus className="w-4 h-4" />
-              Add to Dictionary
+              <span className="sm:hidden">Add</span>
+              <span className="hidden sm:inline">Add to Dictionary</span>
             </button>
           </div>
         </form>

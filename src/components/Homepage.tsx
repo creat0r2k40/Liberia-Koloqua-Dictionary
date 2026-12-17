@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   Award,
-  BookOpen,
   ChevronRight,
   Flame,
   Gamepad2,
+  GitFork,
+  Grid3x3,
+  ListChecks,
   Plus,
   Volume2,
 } from 'lucide-react';
@@ -334,7 +336,15 @@ export const Homepage: React.FC<HomepageProps> = ({
                         className="w-9 h-9 rounded-[10px] flex items-center justify-center text-white shrink-0"
                         style={{ backgroundColor: game.accentColor }}
                       >
-                        <Gamepad2 className="w-5 h-5" />
+                        {game.id === 'koloqua-9' ? (
+                          <Grid3x3 className="w-5 h-5" />
+                        ) : game.id === 'wordfork' ? (
+                          <GitFork className="w-5 h-5" />
+                        ) : game.id === 'kolo-quiz' ? (
+                          <ListChecks className="w-5 h-5" />
+                        ) : (
+                          <Gamepad2 className="w-5 h-5" />
+                        )}
                       </span>
                       <span className="text-[12px] font-semibold text-[rgba(0,0,0,0.48)]">
                         {game.badge}
@@ -370,24 +380,20 @@ export const Homepage: React.FC<HomepageProps> = ({
                   onClick={() => onOpenArticle(heroArticle)}
                   className="group w-full rounded-[16px] overflow-hidden bg-white border border-[rgba(0,0,0,0.12)] hover:border-[#7aa7ff] hover:shadow-dcom-card text-left transition-all"
                 >
-                  <div
-                    className="h-[180px] sm:h-[200px] w-full p-6 flex flex-col justify-between text-white relative overflow-hidden"
-                    style={{
-                      background: `linear-gradient(110deg, #002670 0%, ${heroArticle.accentColor} 100%)`,
-                    }}
-                  >
-                    {/* Crisp geometric motif */}
-                    <svg
+                  <div className="h-[200px] sm:h-[240px] w-full p-6 flex flex-col justify-between text-white relative overflow-hidden bg-[#111827]">
+                    {heroArticle.imageUrl && (
+                      <img
+                        src={heroArticle.imageUrl}
+                        alt={heroArticle.imageAlt || heroArticle.title}
+                        referrerPolicy="no-referrer"
+                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                      />
+                    )}
+                    <div
                       aria-hidden="true"
-                      className="absolute right-4 bottom-2 w-40 h-40 opacity-15 pointer-events-none"
-                      viewBox="0 0 120 120"
-                      fill="none"
-                    >
-                      <circle cx="60" cy="60" r="52" stroke="white" strokeWidth="6" />
-                      <circle cx="60" cy="60" r="30" stroke="white" strokeWidth="4" />
-                      <path d="M60 8V112M8 60H112" stroke="white" strokeWidth="3" />
-                    </svg>
-                    <div className="text-[12px] font-semibold uppercase tracking-wide text-white/90">
+                      className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/30"
+                    />
+                    <div className="relative z-10 text-[12px] font-semibold uppercase tracking-wide text-white/90">
                       {heroArticle.categoryLabel} · {heroArticle.readTime}
                     </div>
                     <div className="max-w-[520px] relative z-10">
@@ -415,12 +421,20 @@ export const Homepage: React.FC<HomepageProps> = ({
                     onClick={() => onOpenArticle(article)}
                     className="group w-full rounded-[16px] bg-white border border-[rgba(0,0,0,0.12)] hover:border-[#7aa7ff] hover:shadow-dcom-card p-4 sm:min-h-[148px] flex flex-col sm:flex-row items-stretch gap-4 text-left transition-all"
                   >
-                    <div
-                      className="w-full sm:w-[160px] h-[96px] sm:h-auto rounded-[12px] p-3.5 flex flex-col justify-between text-white shrink-0"
-                      style={{ backgroundColor: article.accentColor }}
-                    >
-                      <BookOpen className="w-5 h-5 opacity-90" />
-                      <span className="text-[12px] font-bold leading-tight">
+                    <div className="relative overflow-hidden w-full sm:w-[176px] h-[140px] sm:h-auto rounded-[12px] p-3 flex flex-col justify-end text-white shrink-0 bg-[#111827]">
+                      {article.imageUrl && (
+                        <img
+                          src={article.imageUrl}
+                          alt={article.imageAlt || article.title}
+                          referrerPolicy="no-referrer"
+                          className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                        />
+                      )}
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
+                      />
+                      <span className="relative z-10 text-[12px] font-bold leading-tight drop-shadow-sm">
                         {article.categoryLabel}
                       </span>
                     </div>
@@ -479,11 +493,26 @@ export const Homepage: React.FC<HomepageProps> = ({
               </div>
             </section>
 
-            {/* 5. Today's Featured Game (Hurdle Promo: #ebf2ff, 16px radius, 24px padding, 64x64 circular icon) */}
+            {/* 5. Today's Featured Game (Hurdle Promo: warm green #d8eec8, 16px radius, 24px padding, 64x64 circular icon) */}
             <section aria-labelledby="hurdle-promo-heading">
-              <div className="rounded-[16px] bg-[#ebf2ff] p-[24px] flex flex-col sm:flex-row items-center sm:items-start gap-5">
+              <div className="rounded-[16px] bg-[#d8eec8] p-[24px] flex flex-col sm:flex-row items-center sm:items-start gap-5">
                 <div className="w-[64px] h-[64px] rounded-full bg-[#0057ff] text-white flex items-center justify-center shrink-0 shadow-sm">
-                  <span className="text-[26px] font-bold tracking-tight">H</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 36 36"
+                    className="w-8 h-8"
+                    fill="none"
+                  >
+                    <rect x="2" y="2" width="9" height="9" rx="2" fill="white" fillOpacity="0.4" />
+                    <rect x="13.5" y="2" width="9" height="9" rx="2" fill="#ffc845" />
+                    <rect x="25" y="2" width="9" height="9" rx="2" fill="white" fillOpacity="0.4" />
+                    <rect x="2" y="13.5" width="9" height="9" rx="2" fill="#5ad15e" />
+                    <rect x="13.5" y="13.5" width="9" height="9" rx="2" fill="white" fillOpacity="0.4" />
+                    <rect x="25" y="13.5" width="9" height="9" rx="2" fill="#ffc845" />
+                    <rect x="2" y="25" width="9" height="9" rx="2" fill="#5ad15e" />
+                    <rect x="13.5" y="25" width="9" height="9" rx="2" fill="#5ad15e" />
+                    <rect x="25" y="25" width="9" height="9" rx="2" fill="#5ad15e" />
+                  </svg>
                 </div>
 
                 <div className="flex-1 text-center sm:text-left">
@@ -512,36 +541,29 @@ export const Homepage: React.FC<HomepageProps> = ({
               </div>
             </section>
 
-            {/* Mobile Community & Full Index Callout */}
-            <section className="lg:hidden rounded-[16px] border border-[#d6e4ff] p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-[18px] font-bold text-[rgba(0,0,0,0.88)]">
-                  Community Dictionary ({entries.length})
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => onOpenContribute()}
-                  className="h-[38px] px-4 rounded-[10px] bg-[#0057ff] text-white font-semibold text-[13px] inline-flex items-center gap-1.5"
-                >
-                  <Plus className="w-4 h-4" />
-                  Contribute
-                </button>
+            {/* Mobile Community Contribution Card */}
+            <section className="lg:hidden rounded-[16px] bg-white border border-[#d6e4ff] p-5 shadow-dcom-wotd">
+              <div className="mb-2 inline-flex items-center gap-2 text-[13px] font-semibold text-[rgba(0,0,0,0.48)]">
+                <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600" />
+                </span>
+                <span>{entries.length} live dictionary entries</span>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {railEntries.map((entry) => (
-                  <a
-                    key={entry.id}
-                    href={`/word/${entry.slug}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onSelectEntry(entry.slug);
-                    }}
-                    className="px-3 py-1.5 rounded-[8px] bg-[#f1f4f9] hover:bg-[#ebf2ff] text-[13px] font-semibold text-[rgba(0,0,0,0.88)] hover:text-[#0057ff]"
-                  >
-                    {entry.word}
-                  </a>
-                ))}
-              </div>
+              <h2 className="text-[18px] font-bold text-[rgba(0,0,0,0.88)]">
+                Grow the Koloqua Dictionary
+              </h2>
+              <p className="text-[14px] text-[rgba(0,0,0,0.64)] mt-1.5 leading-relaxed">
+                Know a Liberian phrase, street slang, or county proverb that should be documented? Add it now.
+              </p>
+              <button
+                type="button"
+                onClick={() => onOpenContribute()}
+                className="mt-4 w-full h-[44px] rounded-[12px] bg-[#0057ff] hover:bg-[#0049d7] active:bg-[#003eb8] text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                <Plus className="w-4 h-4" />
+                Contribute a Word
+              </button>
             </section>
           </div>
 

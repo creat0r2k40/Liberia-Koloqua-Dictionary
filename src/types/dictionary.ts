@@ -57,6 +57,8 @@ export interface FeaturedArticle {
   excerpt: string;
   readTime: string;
   accentColor: string;
+  imageUrl?: string;
+  imageAlt?: string;
   relatedSlug: string;
   author?: string;
   publishedDate?: string;

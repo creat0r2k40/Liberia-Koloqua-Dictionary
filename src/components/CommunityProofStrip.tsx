@@ -60,7 +60,7 @@ export const CommunityProofStrip: React.FC<CommunityProofStripProps> = ({
   return (
     <section
       aria-label="Dictionary proof metrics"
-      className="w-full bg-[#fafbfc] border-b border-[rgba(0,0,0,0.08)] my-2"
+      className="w-full bg-[#f5f5f5] mt-8"
     >
       <div className="max-w-[1052px] mx-auto px-6 py-8 md:py-10">
         <div className="flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-11 md:gap-x-14 gap-y-6">

@@ -5,6 +5,10 @@ import {
   TrendingItem,
   WordGame,
 } from '../types/dictionary';
+import item13Img from '../assets/images/liberian_item13_feast_1797463733057.jpg';
+import pepperJarImg from '../assets/images/liberian_pepper_jar_1797463733380.jpg';
+import waterPiakoImg from '../assets/images/liberian_rainy_season_1797463732664.jpg';
+import streetHustleImg from '../assets/images/monrovia_street_hustle_1797463732623.jpg';
 
 export const KOLOQUA_CATEGORIES: KoloquaCategory[] = [
   'word',
@@ -357,6 +361,8 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
       'Why refreshments at church, school, and community events are almost always called Item 13—even when there are only eight items on the sheet.',
     readTime: '3 min read',
     accentColor: '#0057ff',
+    imageUrl: item13Img,
+    imageAlt: 'Community celebration feast table with Liberian rice, fried plantains, stews, and refreshments',
     relatedSlug: 'item-13',
     author: 'Melvin Wanho Dennis',
     publishedDate: 'Updated December 2026',
@@ -400,6 +406,8 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
       'Discover the vivid metaphors behind everyday Liberian terms for the lower leg, forehead, and more.',
     readTime: '4 min read',
     accentColor: '#0049d7',
+    imageUrl: pepperJarImg,
+    imageAlt: 'Clear glass jar packed with bright red chili peppers on a warm wooden kitchen table',
     relatedSlug: 'pepper-jar',
     author: 'Augustine K. Davis',
     publishedDate: 'December 2026',
@@ -435,6 +443,8 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
       'The story of the shiny black rubber school shoe built to survive heavy downpours.',
     readTime: '2 min read',
     accentColor: '#4db251',
+    imageUrl: waterPiakoImg,
+    imageAlt: 'Glossy black waterproof school shoes stepping along wet rainy-season pavement',
     relatedSlug: 'water-piako',
     author: 'Melvin Wanho Dennis',
     publishedDate: 'November 2026',
@@ -459,6 +469,8 @@ export const FEATURED_ARTICLES: FeaturedArticle[] = [
       'How Liberian youth use humor and wordplay to talk about hustling through tough days.',
     readTime: '3 min read',
     accentColor: '#002670',
+    imageUrl: streetHustleImg,
+    imageAlt: 'Lively sunlit West African street market scene with colorful umbrellas and vendors',
     relatedSlug: 'scrapper-on-scra',
     author: 'David Kolleh',
     publishedDate: 'November 2026',

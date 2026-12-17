@@ -52,15 +52,6 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
 
   if (!isOpen) return null;
 
-  const filteredEntries = slangOnly
-    ? entries.filter(
-        (e) =>
-          e.category === 'slang' ||
-          e.category === 'expression' ||
-          e.tags.some((t) => t.toLowerCase() === 'slang')
-      )
-    : entries;
-
   return (
     <div className="fixed inset-0 z-[100] flex justify-end">
       <div
@@ -171,7 +162,7 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
           </div>
 
           <div className="pt-4 border-t border-[rgba(0,0,0,0.12)]">
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center justify-between">
               <span className="text-[13px] font-semibold text-[rgba(0,0,0,0.64)]">
                 Slang Mode Filter
               </span>
@@ -185,10 +176,16 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
                     : 'bg-[#ebf2ff] text-[#0057ff] hover:bg-[#d6e4ff]'
                 }`}
               >
-                <Flame className="w-3.5 h-3.5" />
+                <Flame
+                  className={`w-3.5 h-3.5 transition-colors ${
+                    slangOnly ? 'text-[#ffae19] fill-[#ff5e00]' : ''
+                  }`}
+                />
                 {slangOnly ? 'On' : 'Off'}
               </button>
             </div>
+
+            <div className="my-4 border-t border-[rgba(0,0,0,0.12)]" />
 
             <button
               type="button"
@@ -201,33 +198,6 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
               <Plus className="w-4 h-4" />
               Contribute a Word
             </button>
-          </div>
-
-          <div className="pt-4 border-t border-[rgba(0,0,0,0.12)]">
-            <h3 className="text-[13px] font-bold text-[rgba(0,0,0,0.64)] mb-2">
-              Dictionary Index ({filteredEntries.length})
-            </h3>
-            <ul className="space-y-1">
-              {filteredEntries.map((entry) => (
-                <li key={entry.id}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onSelectEntry(entry.slug);
-                      onClose();
-                    }}
-                    className="w-full px-2.5 py-2 rounded-[8px] flex items-center justify-between text-left hover:bg-[#ebf2ff] transition-colors"
-                  >
-                    <span className="text-[14px] font-semibold text-[rgba(0,0,0,0.88)] truncate">
-                      {entry.word}
-                    </span>
-                    <span className="text-[12px] text-[rgba(0,0,0,0.48)] shrink-0 ml-2">
-                      {entry.category}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </aside>
