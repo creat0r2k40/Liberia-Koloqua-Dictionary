@@ -27,6 +27,11 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
 
   const matches = searchEntries(entries, query, slangOnly).slice(0, 7);
+  const hasNonSlangMatch =
+    slangOnly &&
+    Boolean(query.trim()) &&
+    matches.length === 0 &&
+    searchEntries(entries, query, false).length > 0;
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -122,7 +127,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           onKeyDown={handleKeyDown}
           placeholder={
             slangOnly
-              ? 'Search Liberian slang & expressions...'
+              ? 'Search Liberian slang only...'
               : isHero
                 ? 'Search Koloqua words, slang, phrases...'
                 : 'Search Koloqua...'
@@ -170,7 +175,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         >
           {!query.trim() && (
             <div className="px-4 py-2 text-[12px] font-semibold text-[rgba(0,0,0,0.48)] border-b border-[rgba(0,0,0,0.06)]">
-              {slangOnly ? 'Popular Slang & Expressions' : 'Suggested Koloqua Entries'}
+              {slangOnly ? 'Recommended Slang' : 'Suggested Koloqua Entries'}
             </div>
           )}
 
@@ -213,9 +218,21 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           ) : (
             <div className="p-4 text-center">
               <p className="text-[14px] text-[rgba(0,0,0,0.64)] mb-3">
-                No Koloqua entry matched “<span className="font-semibold text-[rgba(0,0,0,0.88)]">{query}</span>”.
+                {hasNonSlangMatch ? (
+                  <>
+                    “<span className="font-semibold text-[rgba(0,0,0,0.88)]">{query}</span>” is not a slang entry. Only slang is allowed while Slang Mode is on.
+                  </>
+                ) : slangOnly ? (
+                  <>
+                    No slang entry matched “<span className="font-semibold text-[rgba(0,0,0,0.88)]">{query}</span>”.
+                  </>
+                ) : (
+                  <>
+                    No Koloqua entry matched “<span className="font-semibold text-[rgba(0,0,0,0.88)]">{query}</span>”.
+                  </>
+                )}
               </p>
-              {onContributePrefill && (
+              {onContributePrefill && !hasNonSlangMatch && (
                 <button
                   type="button"
                   onClick={() => {

@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { KoloquaEntry } from '../types/dictionary';
 import { playPronunciation } from '../utils/audio';
-import { slugifyWord } from '../utils/search';
+import { isSlangEntry, slugifyWord } from '../utils/search';
 import { Header } from './Header';
 
 interface WordEntryPageProps {
@@ -23,6 +23,7 @@ interface WordEntryPageProps {
   onSelectEntry: (slug: string) => void;
   onOpenFeatured: () => void;
   onOpenGames: () => void;
+  onOpenLeaderboard: () => void;
   onOpenAbout: () => void;
   onOpenContribute: (prefill?: string) => void;
 }
@@ -38,6 +39,7 @@ export const WordEntryPage: React.FC<WordEntryPageProps> = ({
   onSelectEntry,
   onOpenFeatured,
   onOpenGames,
+  onOpenLeaderboard,
   onOpenAbout,
   onOpenContribute,
 }) => {
@@ -75,7 +77,9 @@ export const WordEntryPage: React.FC<WordEntryPageProps> = ({
     }
   };
 
-  const otherEntries = entries.filter((e) => e.slug !== entry.slug).slice(0, 6);
+  const otherEntries = (slangOnly ? entries.filter(isSlangEntry) : entries)
+    .filter((e) => e.slug !== entry.slug)
+    .slice(0, 6);
 
   return (
     <div className="min-h-screen bg-white">
@@ -89,6 +93,7 @@ export const WordEntryPage: React.FC<WordEntryPageProps> = ({
         onSelectEntry={onSelectEntry}
         onOpenFeatured={onOpenFeatured}
         onOpenGames={onOpenGames}
+        onOpenLeaderboard={onOpenLeaderboard}
         onOpenAbout={onOpenAbout}
         onOpenContribute={onOpenContribute}
       />

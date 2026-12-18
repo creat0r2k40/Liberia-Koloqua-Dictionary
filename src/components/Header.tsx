@@ -4,7 +4,7 @@ import { KoloquaEntry } from '../types/dictionary';
 import { BrandLogo } from './BrandLogo';
 import { SearchBar } from './SearchBar';
 
-export type ActivePage = 'home' | 'entry' | 'featured' | 'games' | 'about';
+export type ActivePage = 'home' | 'entry' | 'featured' | 'games' | 'leaderboard' | 'about';
 
 interface HeaderProps {
   variant: 'home' | 'entry';
@@ -16,6 +16,7 @@ interface HeaderProps {
   onSelectEntry: (slug: string) => void;
   onOpenFeatured: () => void;
   onOpenGames: () => void;
+  onOpenLeaderboard: () => void;
   onOpenAbout: () => void;
   onOpenContribute: (prefill?: string) => void;
 }
@@ -30,6 +31,7 @@ export const Header: React.FC<HeaderProps> = ({
   onSelectEntry,
   onOpenFeatured,
   onOpenGames,
+  onOpenLeaderboard,
   onOpenAbout,
   onOpenContribute,
 }) => {
@@ -76,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({
           <Menu className="w-6 h-6" />
         </button>
 
-        {/* Desktop Header Navigation Links: Featured, Games, About */}
+        {/* Desktop Header Navigation Links: Featured, Games, Leaderboard, About */}
         <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6 shrink-0">
           <a
             href="/featured"
@@ -84,8 +86,10 @@ export const Header: React.FC<HeaderProps> = ({
               e.preventDefault();
               onOpenFeatured();
             }}
-            className={`text-[15px] font-semibold text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
-              activePage === 'featured' ? 'underline' : ''
+            className={`text-[15px] leading-snug font-semibold text-white py-0.5 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
+              activePage === 'featured'
+                ? 'border-[#0057ff]'
+                : 'border-transparent hover:border-[#0057ff]'
             }`}
           >
             Featured
@@ -96,11 +100,27 @@ export const Header: React.FC<HeaderProps> = ({
               e.preventDefault();
               onOpenGames();
             }}
-            className={`text-[15px] font-semibold text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
-              activePage === 'games' ? 'underline' : ''
+            className={`text-[15px] leading-snug font-semibold text-white py-0.5 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
+              activePage === 'games'
+                ? 'border-[#0057ff]'
+                : 'border-transparent hover:border-[#0057ff]'
             }`}
           >
             Games
+          </a>
+          <a
+            href="/leaderboard"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenLeaderboard();
+            }}
+            className={`text-[15px] leading-snug font-semibold text-white py-0.5 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
+              activePage === 'leaderboard'
+                ? 'border-[#0057ff]'
+                : 'border-transparent hover:border-[#0057ff]'
+            }`}
+          >
+            Leaderboard
           </a>
           <a
             href="/about"
@@ -108,8 +128,10 @@ export const Header: React.FC<HeaderProps> = ({
               e.preventDefault();
               onOpenAbout();
             }}
-            className={`text-[15px] font-semibold text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
-              activePage === 'about' ? 'underline' : ''
+            className={`text-[15px] leading-snug font-semibold text-white py-0.5 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
+              activePage === 'about'
+                ? 'border-[#0057ff]'
+                : 'border-transparent hover:border-[#0057ff]'
             }`}
           >
             About
@@ -120,7 +142,7 @@ export const Header: React.FC<HeaderProps> = ({
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full h-[68px] bg-[#0057ff] px-4 md:px-6 flex items-center justify-between gap-3 md:gap-6 text-white">
+    <header className="sticky top-0 z-50 w-full h-[68px] hero-gradient px-4 md:px-6 flex items-center justify-between gap-3 md:gap-6 text-white">
       <div className="flex items-center gap-3 md:gap-4 flex-1 min-w-0">
 
         <a
@@ -171,6 +193,18 @@ export const Header: React.FC<HeaderProps> = ({
           }`}
         >
           Games
+        </a>
+        <a
+          href="/leaderboard"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenLeaderboard();
+          }}
+          className={`text-[14px] font-semibold text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
+            activePage === 'leaderboard' ? 'underline' : ''
+          }`}
+        >
+          Leaderboard
         </a>
         <a
           href="/about"

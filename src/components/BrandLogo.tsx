@@ -1,10 +1,10 @@
 import React from 'react';
 
 export const BRAND_LOGO_ON_DARK_SRC =
-  '/assets/aistudio/Black_and_White_Minimalist_Monogram_Personal_Logo-Photoroom__1__a6d20203.png';
+  '/assets/aistudio/Black_and_White_Minimalist_Monogram_Personal_Logo__1_-Photoroom_8fb00cab.png';
 
 export const BRAND_LOGO_ON_LIGHT_SRC =
-  '/assets/aistudio/Black_and_White_Minimalist_Monogram_Personal_Logo-Photoroom_2d0a487e.png';
+  '/assets/aistudio/Black_and_White_Minimalist_Monogram_Personal_Logo__2_-Photoroom_4d568ad0.png';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg';

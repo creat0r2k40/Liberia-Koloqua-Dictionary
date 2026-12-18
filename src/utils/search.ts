@@ -15,19 +15,19 @@ export function slugifyWord(text: string): string {
     .replace(/-+/g, '-');
 }
 
+export function isSlangEntry(entry: KoloquaEntry): boolean {
+  return (
+    entry.category === 'slang' ||
+    entry.tags.some((t) => t.toLowerCase() === 'slang')
+  );
+}
+
 export function searchEntries(
   entries: KoloquaEntry[],
   rawQuery: string,
   slangOnly = false
 ): SearchMatch[] {
-  const pool = slangOnly
-    ? entries.filter(
-        (e) =>
-          e.category === 'slang' ||
-          e.category === 'expression' ||
-          e.tags.some((t) => t.toLowerCase() === 'slang')
-      )
-    : entries;
+  const pool = slangOnly ? entries.filter(isSlangEntry) : entries;
 
   const query = rawQuery.trim().toLowerCase();
   if (!query) {

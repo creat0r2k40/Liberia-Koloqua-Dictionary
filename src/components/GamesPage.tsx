@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, ChevronRight, Gamepad2, Search, Trophy } from 'lucide-react';
 import { DAILY_WORD_GAMES } from '../data/koloquaData';
 import { KoloquaEntry, WordGame } from '../types/dictionary';
+import { isSlangEntry } from '../utils/search';
 import { Header } from './Header';
 
 interface GamesPageProps {
@@ -12,6 +13,7 @@ interface GamesPageProps {
   onSelectEntry: (slug: string) => void;
   onOpenFeatured: () => void;
   onOpenGames: () => void;
+  onOpenLeaderboard: () => void;
   onOpenAbout: () => void;
   onOpenGame: (game: WordGame) => void;
   onOpenContribute: (prefill?: string) => void;
@@ -33,6 +35,7 @@ export const GamesPage: React.FC<GamesPageProps> = ({
   onSelectEntry,
   onOpenFeatured,
   onOpenGames,
+  onOpenLeaderboard,
   onOpenAbout,
   onOpenGame,
   onOpenContribute,
@@ -40,15 +43,16 @@ export const GamesPage: React.FC<GamesPageProps> = ({
   const [finderQuery, setFinderQuery] = useState('');
 
   const matchingWords = useMemo(() => {
+    const pool = slangOnly ? entries.filter(isSlangEntry) : entries;
     const q = finderQuery.trim().toLowerCase();
-    if (!q) return entries.slice(0, 6);
-    return entries.filter(
+    if (!q) return pool.slice(0, 6);
+    return pool.filter(
       (e) =>
         e.word.toLowerCase().includes(q) ||
         e.definition.toLowerCase().includes(q) ||
         e.alternative_spellings.some((a) => a.toLowerCase().includes(q))
     );
-  }, [entries, finderQuery]);
+  }, [entries, finderQuery, slangOnly]);
 
   return (
     <div className="min-h-screen bg-white">
@@ -62,6 +66,7 @@ export const GamesPage: React.FC<GamesPageProps> = ({
         onSelectEntry={onSelectEntry}
         onOpenFeatured={onOpenFeatured}
         onOpenGames={onOpenGames}
+        onOpenLeaderboard={onOpenLeaderboard}
         onOpenAbout={onOpenAbout}
         onOpenContribute={onOpenContribute}
       />

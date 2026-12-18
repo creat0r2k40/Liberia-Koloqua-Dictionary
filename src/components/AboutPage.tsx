@@ -11,6 +11,7 @@ interface AboutPageProps {
   onSelectEntry: (slug: string) => void;
   onOpenFeatured: () => void;
   onOpenGames: () => void;
+  onOpenLeaderboard: () => void;
   onOpenAbout: () => void;
   onOpenContribute: (prefill?: string) => void;
 }
@@ -23,6 +24,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   onSelectEntry,
   onOpenFeatured,
   onOpenGames,
+  onOpenLeaderboard,
   onOpenAbout,
   onOpenContribute,
 }) => {
@@ -43,6 +45,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         onSelectEntry={onSelectEntry}
         onOpenFeatured={onOpenFeatured}
         onOpenGames={onOpenGames}
+        onOpenLeaderboard={onOpenLeaderboard}
         onOpenAbout={onOpenAbout}
         onOpenContribute={onOpenContribute}
       />
@@ -205,6 +208,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     className="w-full text-left font-semibold text-[#0057ff] hover:underline flex items-center justify-between py-1"
                   >
                     <span>Daily Word Games</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenLeaderboard}
+                    className="w-full text-left font-semibold text-[#0057ff] hover:underline flex items-center justify-between py-1"
+                  >
+                    <span>Contributor Leaderboard</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </li>

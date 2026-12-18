@@ -22,6 +22,7 @@ interface FeaturedArticlePageProps {
   onOpenFeatured: () => void;
   onSelectArticle: (articleId: string) => void;
   onOpenGames: () => void;
+  onOpenLeaderboard: () => void;
   onOpenAbout: () => void;
   onOpenContribute: (prefill?: string) => void;
 }
@@ -36,6 +37,7 @@ export const FeaturedArticlePage: React.FC<FeaturedArticlePageProps> = ({
   onOpenFeatured,
   onSelectArticle,
   onOpenGames,
+  onOpenLeaderboard,
   onOpenAbout,
   onOpenContribute,
 }) => {
@@ -59,6 +61,7 @@ export const FeaturedArticlePage: React.FC<FeaturedArticlePageProps> = ({
         onSelectEntry={onSelectEntry}
         onOpenFeatured={onOpenFeatured}
         onOpenGames={onOpenGames}
+        onOpenLeaderboard={onOpenLeaderboard}
         onOpenAbout={onOpenAbout}
         onOpenContribute={onOpenContribute}
       />

@@ -14,6 +14,7 @@ import { Footer } from './components/Footer';
 import { GamesPage } from './components/GamesPage';
 import { Header } from './components/Header';
 import { Homepage } from './components/Homepage';
+import { LeaderboardPage } from './components/LeaderboardPage';
 import { NavDrawer } from './components/NavDrawer';
 import { WordEntryPage } from './components/WordEntryPage';
 import { WordGameModal } from './components/WordGameModal';
@@ -30,6 +31,7 @@ type AppRoute =
   | { type: 'featured' }
   | { type: 'featured-article'; id: string }
   | { type: 'games' }
+  | { type: 'leaderboard' }
   | { type: 'about' };
 
 function parseRouteFromPath(pathname: string): AppRoute {
@@ -40,6 +42,7 @@ function parseRouteFromPath(pathname: string): AppRoute {
     return { type: 'featured-article', id: decodeURIComponent(articleMatch[1]) };
   }
   if (clean === '/games') return { type: 'games' };
+  if (clean === '/leaderboard') return { type: 'leaderboard' };
   if (clean === '/about') return { type: 'about' };
 
   const wordMatch = clean.match(/^\/word\/([^/]+)$/i);
@@ -125,6 +128,10 @@ export default function App() {
     pushRoute('/games', { type: 'games' });
   }, [pushRoute]);
 
+  const navigateToLeaderboard = useCallback(() => {
+    pushRoute('/leaderboard', { type: 'leaderboard' });
+  }, [pushRoute]);
+
   const navigateToAbout = useCallback(() => {
     pushRoute('/about', { type: 'about' });
   }, [pushRoute]);
@@ -197,6 +204,7 @@ export default function App() {
             onSelectEntry={navigateToEntry}
             onOpenFeatured={navigateToFeatured}
             onOpenGames={navigateToGames}
+            onOpenLeaderboard={navigateToLeaderboard}
             onOpenAbout={navigateToAbout}
             onOpenGame={setActiveGame}
             onOpenArticle={setActiveArticle}
@@ -215,6 +223,7 @@ export default function App() {
             onOpenFeatured={navigateToFeatured}
             onSelectArticle={navigateToArticle}
             onOpenGames={navigateToGames}
+            onOpenLeaderboard={navigateToLeaderboard}
             onOpenAbout={navigateToAbout}
             onOpenContribute={handleOpenContribute}
           />
@@ -231,6 +240,7 @@ export default function App() {
             onOpenFeatured={navigateToFeatured}
             onSelectArticle={navigateToArticle}
             onOpenGames={navigateToGames}
+            onOpenLeaderboard={navigateToLeaderboard}
             onOpenAbout={navigateToAbout}
             onOpenContribute={handleOpenContribute}
           />
@@ -245,8 +255,24 @@ export default function App() {
             onSelectEntry={navigateToEntry}
             onOpenFeatured={navigateToFeatured}
             onOpenGames={navigateToGames}
+            onOpenLeaderboard={navigateToLeaderboard}
             onOpenAbout={navigateToAbout}
             onOpenGame={setActiveGame}
+            onOpenContribute={handleOpenContribute}
+          />
+        )}
+
+        {route.type === 'leaderboard' && (
+          <LeaderboardPage
+            entries={entries}
+            slangOnly={slangOnly}
+            onOpenDrawer={() => setDrawerOpen(true)}
+            onGoHome={navigateHome}
+            onSelectEntry={navigateToEntry}
+            onOpenFeatured={navigateToFeatured}
+            onOpenGames={navigateToGames}
+            onOpenLeaderboard={navigateToLeaderboard}
+            onOpenAbout={navigateToAbout}
             onOpenContribute={handleOpenContribute}
           />
         )}
@@ -260,6 +286,7 @@ export default function App() {
             onSelectEntry={navigateToEntry}
             onOpenFeatured={navigateToFeatured}
             onOpenGames={navigateToGames}
+            onOpenLeaderboard={navigateToLeaderboard}
             onOpenAbout={navigateToAbout}
             onOpenContribute={handleOpenContribute}
           />
@@ -276,6 +303,7 @@ export default function App() {
               onSelectEntry={navigateToEntry}
               onOpenFeatured={navigateToFeatured}
               onOpenGames={navigateToGames}
+              onOpenLeaderboard={navigateToLeaderboard}
               onOpenAbout={navigateToAbout}
               onOpenContribute={handleOpenContribute}
             />
@@ -291,6 +319,7 @@ export default function App() {
                 onSelectEntry={navigateToEntry}
                 onOpenFeatured={navigateToFeatured}
                 onOpenGames={navigateToGames}
+                onOpenLeaderboard={navigateToLeaderboard}
                 onOpenAbout={navigateToAbout}
                 onOpenContribute={handleOpenContribute}
               />
@@ -339,6 +368,7 @@ export default function App() {
         onSelectEntry={navigateToEntry}
         onOpenFeatured={navigateToFeatured}
         onOpenGames={navigateToGames}
+        onOpenLeaderboard={navigateToLeaderboard}
         onOpenAbout={navigateToAbout}
         onNavigateSection={navigateToSection}
         onOpenContribute={() => handleOpenContribute()}
@@ -354,6 +384,7 @@ export default function App() {
         onSelectEntry={navigateToEntry}
         onOpenFeatured={navigateToFeatured}
         onOpenGames={navigateToGames}
+        onOpenLeaderboard={navigateToLeaderboard}
         onOpenAbout={navigateToAbout}
         onNavigateSection={navigateToSection}
         onOpenContribute={() => handleOpenContribute()}

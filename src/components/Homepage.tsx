@@ -24,6 +24,7 @@ import {
   WordGame,
 } from '../types/dictionary';
 import { playPronunciation } from '../utils/audio';
+import { isSlangEntry } from '../utils/search';
 import { CommunityProofStrip } from './CommunityProofStrip';
 import { Header } from './Header';
 import { SearchBar } from './SearchBar';
@@ -37,6 +38,7 @@ interface HomepageProps {
   onSelectEntry: (slug: string) => void;
   onOpenFeatured: () => void;
   onOpenGames: () => void;
+  onOpenLeaderboard: () => void;
   onOpenAbout: () => void;
   onOpenGame: (game: WordGame) => void;
   onOpenArticle: (article: FeaturedArticle) => void;
@@ -61,6 +63,7 @@ export const Homepage: React.FC<HomepageProps> = ({
   onSelectEntry,
   onOpenFeatured,
   onOpenGames,
+  onOpenLeaderboard,
   onOpenAbout,
   onOpenGame,
   onOpenArticle,
@@ -75,19 +78,21 @@ export const Homepage: React.FC<HomepageProps> = ({
   const wotyEntry =
     entries.find((e) => e.slug === 'item-13') || entries[0];
 
-  const popularEntries = POPULAR_SEARCHES.map((slug) =>
-    entries.find((e) => e.slug === slug)
-  ).filter((e): e is KoloquaEntry => Boolean(e));
+  const popularEntries = slangOnly
+    ? entries.filter(isSlangEntry)
+    : POPULAR_SEARCHES.map((slug) =>
+        entries.find((e) => e.slug === slug)
+      ).filter((e): e is KoloquaEntry => Boolean(e));
+
+  const trendingItems = slangOnly
+    ? TRENDING_CULTURAL.filter((item) => {
+        const matched = entries.find((e) => e.slug === item.slug);
+        return matched ? isSlangEntry(matched) : item.categoryTag.toLowerCase() === 'slang';
+      })
+    : TRENDING_CULTURAL;
 
   const railEntries = entries.filter((e) => {
-    if (
-      slangOnly &&
-      !(
-        e.category === 'slang' ||
-        e.category === 'expression' ||
-        e.tags.some((t) => t.toLowerCase() === 'slang')
-      )
-    ) {
+    if (slangOnly && !isSlangEntry(e)) {
       return false;
     }
     if (categoryFilter !== 'all' && e.category !== categoryFilter) {
@@ -135,6 +140,7 @@ export const Homepage: React.FC<HomepageProps> = ({
             onSelectEntry={onSelectEntry}
             onOpenFeatured={onOpenFeatured}
             onOpenGames={onOpenGames}
+            onOpenLeaderboard={onOpenLeaderboard}
             onOpenAbout={onOpenAbout}
             onOpenContribute={onOpenContribute}
           />
@@ -148,7 +154,7 @@ export const Homepage: React.FC<HomepageProps> = ({
             {slangOnly && (
               <div className="mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[13px] font-semibold">
                 <Flame className="w-3.5 h-3.5" />
-                <span>Slang Mode Active — showing slang & expressions</span>
+                <span>Slang Mode Active — showing &amp; searching slang only</span>
                 <button
                   type="button"
                   onClick={onToggleSlang}
@@ -170,7 +176,7 @@ export const Homepage: React.FC<HomepageProps> = ({
             {/* Popular Searches Pills (40px height, 12px gap) */}
             <div className="mt-5 w-full">
               <div className="text-[12px] font-semibold text-white/80 mb-2.5 text-center">
-                Popular Searches
+                {slangOnly ? 'Recommended Slang' : 'Popular Searches'}
               </div>
               <div className="flex flex-wrap justify-center gap-[12px]">
                 {popularEntries.map((item) => (
@@ -463,11 +469,11 @@ export const Homepage: React.FC<HomepageProps> = ({
                 id="trending-heading"
                 className="text-[24px] font-bold leading-[1.75rem] text-[rgba(0,0,0,0.88)] mb-4"
               >
-                Trending Words
+                {slangOnly ? 'Trending Slang' : 'Trending Words'}
               </h2>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-[12px]">
-                {TRENDING_CULTURAL.map((item) => (
+                {trendingItems.map((item) => (
                   <a
                     key={item.slug}
                     href={`/word/${item.slug}`}

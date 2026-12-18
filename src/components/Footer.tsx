@@ -9,6 +9,7 @@ interface FooterProps {
   onSelectEntry: (slug: string) => void;
   onOpenFeatured: () => void;
   onOpenGames: () => void;
+  onOpenLeaderboard: () => void;
   onOpenAbout: () => void;
   onNavigateSection: (sectionId: string) => void;
   onOpenContribute: () => void;
@@ -20,6 +21,7 @@ export const Footer: React.FC<FooterProps> = ({
   onSelectEntry,
   onOpenFeatured,
   onOpenGames,
+  onOpenLeaderboard,
   onOpenAbout,
   onNavigateSection,
   onOpenContribute,
@@ -124,6 +126,15 @@ export const Footer: React.FC<FooterProps> = ({
                   className="font-semibold text-[#0057ff] hover:underline"
                 >
                   + Contribute a Word
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenLeaderboard}
+                  className="hover:text-[#0057ff] transition-colors"
+                >
+                  Contributor Leaderboard
                 </button>
               </li>
               <li>

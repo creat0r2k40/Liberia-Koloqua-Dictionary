@@ -92,7 +92,7 @@ export const WordOfTheDayModal: React.FC<WordOfTheDayModalProps> = ({
     >
       <div className="w-full max-w-[540px] max-h-[90vh] bg-white rounded-[20px] shadow-2xl overflow-hidden flex flex-col">
         {/* Modal Header */}
-        <div className="relative px-6 pt-5 pb-3 flex items-center justify-center shrink-0">
+        <div className="relative px-6 py-4 border-b border-[rgba(0,0,0,0.12)] flex items-center justify-center shrink-0">
           <h2
             id="wotd-modal-title"
             className="text-[20px] font-bold text-[rgba(0,0,0,0.88)] text-center"
@@ -103,14 +103,14 @@ export const WordOfTheDayModal: React.FC<WordOfTheDayModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close Word of the Day popup"
-            className="absolute right-4 top-4 w-9 h-9 rounded-full flex items-center justify-center text-[rgba(0,0,0,0.64)] hover:bg-[#f1f4f9] hover:text-[rgba(0,0,0,0.88)] transition-colors"
+            className="absolute right-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center text-[rgba(0,0,0,0.64)] hover:bg-[#f1f4f9] hover:text-[rgba(0,0,0,0.88)] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Scrollable Content */}
-        <div className="px-6 pb-6 pt-2 overflow-y-auto text-center">
+        <div className="px-6 pb-6 pt-5 overflow-y-auto text-center">
           {/* Today's Word Summary */}
           <a
             href={`/word/${entry.slug}`}

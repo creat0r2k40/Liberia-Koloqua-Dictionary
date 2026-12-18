@@ -9,6 +9,7 @@ import {
   Newspaper,
   Plus,
   Sparkles,
+  Trophy,
   X,
 } from 'lucide-react';
 import { KoloquaEntry } from '../types/dictionary';
@@ -24,6 +25,7 @@ interface NavDrawerProps {
   onSelectEntry: (slug: string) => void;
   onOpenFeatured: () => void;
   onOpenGames: () => void;
+  onOpenLeaderboard: () => void;
   onOpenAbout: () => void;
   onNavigateSection: (sectionId: string) => void;
   onOpenContribute: () => void;
@@ -39,6 +41,7 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
   onSelectEntry,
   onOpenFeatured,
   onOpenGames,
+  onOpenLeaderboard,
   onOpenAbout,
   onNavigateSection,
   onOpenContribute,
@@ -64,7 +67,7 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
         aria-label="Dictionary navigation"
         className="relative z-10 w-[310px] max-w-[85vw] h-full bg-white shadow-xl flex flex-col overflow-hidden"
       >
-        <div className="h-[72px] px-5 bg-[#0057ff] text-white flex items-center justify-between shrink-0">
+        <div className="h-[72px] px-5 hero-gradient text-white flex items-center justify-between shrink-0">
           <div className="flex items-center">
             <BrandLogo size="sm" variant="onDark" />
           </div>
@@ -112,6 +115,17 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
             >
               <Gamepad2 className="w-4 h-4 text-[#0057ff]" />
               Games
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onOpenLeaderboard();
+                onClose();
+              }}
+              className="w-full px-3 py-2.5 rounded-[8px] flex items-center gap-3 text-[15px] font-semibold text-[rgba(0,0,0,0.88)] hover:bg-[#f1f4f9] transition-colors text-left"
+            >
+              <Trophy className="w-4 h-4 text-[#0057ff]" />
+              Leaderboard
             </button>
             <button
               type="button"
@@ -182,6 +196,11 @@ export const NavDrawer: React.FC<NavDrawerProps> = ({
                 {slangOnly ? 'On' : 'Off'}
               </button>
             </div>
+            {slangOnly && (
+              <p className="mt-2 text-[12px] text-[#0057ff] font-medium">
+                Only slang entries are recommended and searchable.
+              </p>
+            )}
 
             <div className="my-4 border-t border-[rgba(0,0,0,0.12)]" />
 
