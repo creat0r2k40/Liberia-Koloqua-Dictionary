@@ -1,4 +1,11 @@
 import React from 'react';
+import {
+  BookOpen,
+  Library,
+  MessageSquareQuote,
+  ScrollText,
+  Users,
+} from 'lucide-react';
 import { KoloquaCategory, KoloquaEntry } from '../types/dictionary';
 
 interface CommunityProofStripProps {
@@ -25,35 +32,41 @@ export const CommunityProofStrip: React.FC<CommunityProofStripProps> = ({
     count: number;
     label: string;
     filterValue?: KoloquaCategory | 'all';
+    icon: React.ReactNode;
   }> = [
     {
       key: 'all',
       count: totalEntries,
       label: totalEntries === 1 ? 'Entry' : 'Entries',
       filterValue: 'all',
+      icon: <Library className="w-[18px] h-[18px]" aria-hidden="true" />,
     },
     {
       key: 'word',
       count: wordsCount,
       label: wordsCount === 1 ? 'Word' : 'Words',
       filterValue: 'word',
+      icon: <BookOpen className="w-[18px] h-[18px]" aria-hidden="true" />,
     },
     {
       key: 'proverb',
       count: proverbsCount,
       label: proverbsCount === 1 ? 'Proverb' : 'Proverbs',
       filterValue: 'proverb',
+      icon: <ScrollText className="w-[18px] h-[18px]" aria-hidden="true" />,
     },
     {
       key: 'expression',
       count: expressionsCount,
       label: expressionsCount === 1 ? 'Expression' : 'Expressions',
       filterValue: 'expression',
+      icon: <MessageSquareQuote className="w-[18px] h-[18px]" aria-hidden="true" />,
     },
     {
       key: 'contributors',
       count: contributorsCount,
       label: contributorsCount === 1 ? 'Contributor' : 'Contributors',
+      icon: <Users className="w-[18px] h-[18px]" aria-hidden="true" />,
     },
   ];
 
@@ -68,13 +81,17 @@ export const CommunityProofStrip: React.FC<CommunityProofStripProps> = ({
             const isFilterable = item.filterValue !== undefined;
             const isActive =
               item.filterValue !== undefined && activeCategory === item.filterValue;
+            const showActiveHighlight = isActive && item.filterValue !== 'all';
 
             if (!isFilterable) {
               return (
                 <div
                   key={item.key}
-                  className="flex flex-col items-center text-center px-2 py-1"
+                  className="flex flex-col items-center text-center px-3 py-1.5"
                 >
+                  <span className="mb-2.5 w-9 h-9 rounded-full bg-[#ebf2ff] text-[#0057ff] flex items-center justify-center">
+                    {item.icon}
+                  </span>
                   <span className="text-[26px] md:text-[30px] font-bold leading-none text-[rgba(0,0,0,0.88)] tabular-nums">
                     {item.count}
                   </span>
@@ -96,14 +113,23 @@ export const CommunityProofStrip: React.FC<CommunityProofStripProps> = ({
                 }}
                 aria-pressed={isActive}
                 className={`flex flex-col items-center text-center px-3 py-1.5 rounded-[12px] transition-colors ${
-                  isActive && item.filterValue !== 'all'
+                  showActiveHighlight
                     ? 'bg-[#ebf2ff] text-[#0057ff]'
                     : 'hover:bg-[#ebf2ff]/60'
                 }`}
               >
                 <span
+                  className={`mb-2.5 w-9 h-9 rounded-full flex items-center justify-center transition-colors ${
+                    showActiveHighlight
+                      ? 'bg-[#0057ff] text-white'
+                      : 'bg-[#ebf2ff] text-[#0057ff]'
+                  }`}
+                >
+                  {item.icon}
+                </span>
+                <span
                   className={`text-[26px] md:text-[30px] font-bold leading-none tabular-nums ${
-                    isActive && item.filterValue !== 'all'
+                    showActiveHighlight
                       ? 'text-[#0057ff]'
                       : 'text-[rgba(0,0,0,0.88)]'
                   }`}
@@ -112,7 +138,7 @@ export const CommunityProofStrip: React.FC<CommunityProofStripProps> = ({
                 </span>
                 <span
                   className={`mt-2 text-[14px] md:text-[15px] font-semibold whitespace-nowrap ${
-                    isActive && item.filterValue !== 'all'
+                    showActiveHighlight
                       ? 'text-[#0057ff]'
                       : 'text-[rgba(0,0,0,0.72)]'
                   }`}

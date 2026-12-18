@@ -87,10 +87,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 Our Mission
               </h2>
               <p className="text-[16px] leading-[1.7] text-[rgba(0,0,0,0.84)]">
-                Koloqua is the shared heartbeat of Liberian daily conversation—bridging communities from Monrovia and Montserrado to Bong, Maryland, Nimba, Lofa, and Grand Bassa. Yet for generations, many of its most vivid expressions lived almost entirely in spoken form.
+                Koloqua is the shared heartbeat of Liberian daily conversations—bridging communities from Monrovia and Montserrado to Bong, Maryland, Nimba, Lofa, Bomi, Margibi, Grand Kru, Grand Cape Mount, Grand Bassa and etc. Yet for generations, many of its most vivid expressions lived almost entirely in spoken form.
               </p>
               <p className="text-[16px] leading-[1.7] text-[rgba(0,0,0,0.84)]">
-                KoloMine preserves these words with clear definitions, phonetic pronunciation guides, IPA transcriptions, alternative spellings, and real conversational examples so speakers everywhere—at home and across the diaspora—can explore, learn, and contribute.
+                KoloMine documents and preserves these words with clear definitions, phonetic pronunciation guides, IPA transcriptions, alternative spellings, and real conversational examples so speakers everywhere—at home, across the diaspora and the rest of the world—can explore, learn, and contribute.
               </p>
             </section>
 
